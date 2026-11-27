@@ -1,0 +1,12 @@
+{"title":"저장함 · 백업 | 천상비M2 강호노트","desc":"강호노트에 저장한 출시 준비 체크, 보상 수령, 숙제, 퀴즈 출석 기록을 파일 하나로 백업하고 다른 기기에서 그대로 복원하세요.","h":"백업","g":"도구","sub":"기록을 파일로 옮기기","ic":"藏"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>저장함 · 백업</h1>
+  <p class="lead">강호노트의 기록은 회원가입 없이 <b>이 기기 브라우저</b>에 저장됩니다. 폰을 바꾸거나 PC와 같이 쓰려면 파일로 내보낸 뒤 다른 기기에서 불러오세요.</p>
+ </div>
+ <div class="grid g2" style="margin-top:22px">
+  <div class="card"><h3>내 기록</h3><div id="bkSum" class="small"></div><div class="row" style="margin-top:14px"><button class="btn" id="bkOut">백업 파일 받기</button><label class="btn ghost" for="bkIn">백업 불러오기</label><input type="file" id="bkIn" accept=".json,application/json" class="sr"></div></div>
+  <div class="card"><h3>복사해서 옮기기</h3><p class="small mute">파일이 불편하면 아래 글자를 복사해 다른 기기에 붙여 넣으세요.</p><textarea id="bkTxt" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn sm ghost" id="bkCopy">복사</button><button class="btn sm ghost" id="bkPaste">붙여 넣은 내용 불러오기</button></div></div>
+ </div>
+ <div class="card"><h3>기록 지우기</h3><p class="small mute">이 기기의 강호노트 기록을 모두 지웁니다. 되돌릴 수 없으니 백업부터 받아 두세요.</p><button class="btn sm ghost" id="bkClear">모든 기록 지우기</button></div>
+</div>

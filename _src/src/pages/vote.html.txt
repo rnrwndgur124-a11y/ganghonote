@@ -1,0 +1,10 @@
+{"title":"이번 주 천상비M2 투표 — 다들 무슨 직업, 정파 · 사파 어디로?","desc":"천상비M2 유저들이 고른 직업, 정파 · 사파, 플레이 기기, 과금 계획을 익명으로 투표하고 결과를 바로 확인하세요. 매주 월요일 새로 시작합니다.","h":"투표","g":"도구","sub":"직업 · 진영 · 과금, 익명 투표","ic":"票"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>이번 주 투표</h1>
+  <p class="lead">누르면 바로 결과가 보입니다. 이름도 로그인도 없이 숫자만 셉니다. 매주 월요일 새 판이 열려요.</p>
+  <span class="upd" id="vWeek"></span>
+ </div>
+ <div class="grid g2" id="polls" style="margin-top:22px"></div>
+ <p class="note">결과는 참여한 사람들의 선택일 뿐 공식 통계가 아닙니다. 한 기기에서 질문마다 한 번만 투표할 수 있습니다.</p>
+</div>

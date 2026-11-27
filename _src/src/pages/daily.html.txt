@@ -1,0 +1,14 @@
+{"title":"오늘의 천상비M2 퀴즈 · 출석 도장 · 업적","desc":"매일 0시에 바뀌는 천상비M2 퀴즈 5문제. 출시 일정, 직업과 무공, 성장 시스템 문제로 연속 기록을 이어 가고 출석 도장과 업적을 모으세요. 결과는 공유할 수 있어요.","h":"퀴즈 · 출석","g":"도구","sub":"매일 5문제 · 출석 도장 · 업적","ic":"問"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>오늘의 퀴즈 · 출석</h1>
+  <p class="lead">매일 자정에 새 문제 5개. 풀면 출석 도장이 찍히고, 이어서 오면 연속 기록이 쌓입니다.</p>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div class="card qz" id="quiz"><p>오늘의 문제를 불러오는 중…</p></div>
+  <div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">출석 도장</h3><span class="small"><b class="num" id="stk">0</b>일 연속 · 총 <b class="num" id="tot">0</b>일</span></div><p class="small mute" style="margin:4px 0 12px">최근 14일</p><div class="stamps" id="stamps"></div></div>
+   <div class="card"><h3>업적</h3><div class="ach" id="ach"></div></div>
+  </div>
+ </div>
+</div>

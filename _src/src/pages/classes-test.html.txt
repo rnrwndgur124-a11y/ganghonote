@@ -1,0 +1,9 @@
+{"title":"천상비M2 직업 추천 테스트 — 검 · 도 · 창 · 조 중 나에게 맞는 무기는?","desc":"질문 6개로 천상비M2 검 · 도 · 창 · 조 중 내 취향에 맞는 직업을 찾아 드려요. 결과는 친구에게 공유할 수 있습니다.","h":"직업 추천 테스트","g":"공략","sub":"질문 6개로 내 무기 찾기","ic":"選","path":"classes/test"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · <a href="/classes/">직업</a></div>
+  <h1>직업 추천 테스트</h1>
+  <p class="lead">정답은 없습니다. 끌리는 쪽을 고르세요. 질문 6개, 30초면 끝납니다.</p>
+ </div>
+ <div class="card qz" id="tst" style="margin-top:22px"><p>테스트를 불러오는 중…</p></div>
+ <div class="card"><h3>네 직업 한 줄 요약</h3><ul class="dots"><li><b>검</b> — 정교한 검술, 끊기지 않는 연속기 (무풍살류검)</li><li><b>도</b> — 묵직하고 호쾌한 일격 (수라파천도)</li><li><b>창</b> — 길게 뻗는 공격과 찌르기 (암연수라파)</li><li><b>조</b> — 파고드는 근접 무투 (금황마라수)</li></ul><a href="/classes/">직업 자세히 보기 →</a></div>
+</div>

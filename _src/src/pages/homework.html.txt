@@ -1,0 +1,18 @@
+{"title":"천상비M2 숙제 체크리스트 — 캐릭터 여러 개 · 일일 · 주간 숙제표","desc":"천상비M2 숙제표. 캐릭터를 여러 개 등록하고 일일 던전, 무한의 탑, 방파 활동, 채집 · 제작 같은 일일 · 주간 숙제를 체크하세요. 초기화 시각과 요일을 직접 정할 수 있고 기록은 내 기기에만 저장됩니다.","h":"숙제","g":"도구","sub":"캐릭터 여러 개 · 일일 · 주간","ic":"課"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>오늘의 숙제</h1>
+  <p class="lead">캐릭터마다 따로 체크합니다. 정해 둔 초기화 시각이 지나면 자동으로 풀립니다. 항목은 내 플레이에 맞게 더하고 뺄 수 있어요.</p>
+ </div>
+ <div class="chars" id="hwChars" style="margin-top:22px"></div>
+ <div class="two">
+  <div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">일일 숙제</h3><span class="num mute small" id="hwDC">0/0</span></div><div class="bar j" style="margin:10px 0 14px"><i id="hwDB"></i></div><div id="hwDaily"></div><div class="donebox" id="hwDDone">✦ 오늘 숙제 끝! 수고하셨습니다, 대협.</div><form class="row hwAdd" data-k="daily" style="margin-top:6px"><input type="text" placeholder="일일 숙제 추가" maxlength="30" style="flex:1"><button class="btn sm ghost">추가</button></form></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">주간 숙제</h3><span class="num mute small" id="hwWC">0/0</span></div><div class="bar" style="margin:10px 0 14px"><i id="hwWB"></i></div><div id="hwWeekly"></div><form class="row hwAdd" data-k="weekly" style="margin-top:6px"><input type="text" placeholder="주간 숙제 추가" maxlength="30" style="flex:1"><button class="btn sm ghost">추가</button></form></div>
+  </div>
+  <div>
+   <div class="card"><h3>초기화 설정</h3><label class="small mute">일일 초기화 시각</label><select id="hwHour" style="width:100%;margin:4px 0 12px"></select><label class="small mute">주간 초기화 요일</label><select id="hwDay" style="width:100%;margin-top:4px"></select><p class="note">게임의 실제 초기화 시각이 공지되면 기본값을 그에 맞춰 바꿉니다. 직접 바꾼 값은 그대로 둡니다.</p><div class="mute small" id="hwNext"></div></div>
+   <div class="card"><h3>캐릭터 관리</h3><div class="row"><button class="btn sm" id="hwAddC">캐릭터 추가</button><button class="btn sm ghost" id="hwRen">이름 바꾸기</button><button class="btn sm ghost" id="hwDel">삭제</button></div><p class="note">기록은 이 기기 브라우저에만 저장됩니다. 기기를 바꾸면 <a href="/backup/">백업</a>으로 옮기세요.</p></div>
+  </div>
+ </div>
+</div>

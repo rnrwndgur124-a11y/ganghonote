@@ -1,0 +1,12 @@
+{"title":"지금 할 일 — 천상비M2 오늘 날짜 기준 남은 준비 · 놓친 보상","desc":"오늘 날짜에 맞춰 천상비M2에서 지금 해야 할 일만 골라 보여 줍니다. 마감이 가까운 사전예약, 곧 열리는 사전 생성, 아직 안 받은 보상을 한 화면에서 처리하세요.","h":"지금 할 일","g":"준비","sub":"오늘 날짜 기준 남은 것만 한 화면","ic":"今"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 준비</div>
+  <h1>지금 할 일</h1>
+  <p class="lead">체크리스트 · 보상 · 숙제에서 <b>오늘 해야 하는 것만</b> 뽑아 왔습니다. 여기서 누르면 다른 페이지에도 똑같이 체크됩니다.</p>
+ </div>
+ <div class="card" style="margin-top:22px"><div class="row" style="justify-content:space-between"><div><small class="mute" id="phaseK">지금 단계</small><h2 style="margin:2px 0 0" id="phaseN">—</h2></div><div style="text-align:right"><small class="mute" id="phaseNextK">다음</small><div class="serif num" style="font-size:22px;font-weight:900" id="phaseNext">—</div></div></div><div class="bar" style="margin-top:14px"><i id="nowBar"></i></div></div>
+ <div class="row" style="justify-content:space-between;margin:20px 0 8px"><h3 style="margin:0">남은 일</h3><label class="small mute"><input type="checkbox" id="nowHide" checked> 끝난 것 숨기기</label></div>
+ <div id="nowList"></div>
+ <div class="donebox" id="nowDone">✦ 지금 할 수 있는 건 다 했습니다. 다음 단계가 열리면 여기에 새로 뜹니다.</div>
+ <div class="card"><h3>화면 켜 두기</h3><p class="small mute">사전 생성 대기처럼 기다릴 때 폰 화면이 꺼지지 않게 합니다.</p><button class="btn sm ghost" id="wake">화면 켜 두기 켜기</button></div>
+</div>

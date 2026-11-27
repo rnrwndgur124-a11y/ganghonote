@@ -1,0 +1,11 @@
+{"title":"천상비M2 출시 준비 체크리스트 — 사전예약 · 사전 생성 · 첫날 할 일","desc":"천상비M2 출시 전에 할 일 18가지를 날짜 순서로. 사전예약 마감(12월 2일), 캐릭터 · 방파 사전 생성(12월 7일 11시), 출시 당일 쿠폰 입력과 우편함, 첫 주 콘텐츠까지 체크하며 따라가세요.","h":"출시 준비","g":"준비","sub":"사전예약부터 첫 주까지 순서대로","ic":"備"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 준비</div>
+  <h1>출시 준비 체크리스트</h1>
+  <p class="lead">사전예약부터 출시 첫 주까지, 날짜 순서대로 하나씩 누르면 됩니다. 기한이 지난 항목은 빨간 표시가, 아직 열리지 않은 항목은 열리는 시각이 붙습니다.</p>
+  <span class="upd">2026년 11월 27일 공식 발표 반영</span>
+ </div>
+ <div class="card" style="margin-top:22px"><div class="row" style="justify-content:space-between"><b>전체 진행</b><span class="num" id="stCount">0 / 0</span></div><div class="bar" style="margin-top:10px"><i id="stBar"></i></div><div class="donebox" id="stDone">✦ 출시 준비 끝! 이제 12월 8일 오후 3시만 기다리면 됩니다.</div></div>
+ <div id="startList" data-list="start">{{START}}</div>
+ <p class="note">공식 일정은 바뀔 수 있습니다. 바뀌면 이 페이지를 바로 고치고, 체크해 둔 기록은 그대로 남습니다.</p>
+</div>

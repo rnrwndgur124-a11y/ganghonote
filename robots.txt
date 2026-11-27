@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /__stat/
+Sitemap: https://rnrwndgur124-a11y.github.io/ganghonote/sitemap.xml

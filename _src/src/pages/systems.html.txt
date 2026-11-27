@@ -1,0 +1,14 @@
+{"title":"천상비M2 성장 시스템 정리 — RTG · 환영술 · 팔괘 · 경맥 · 염원 · 무한의 탑","desc":"천상비M2 성장 시스템 한눈에. 실시간 성장 RTG, 환영술 · 팔괘 · 경맥 · 염원, 정파 · 사파와 방파, 일일 던전, 무한의 탑, 강화 · 재련, 채집 · 제작. 공식 · CBT · 전작 기준을 구분해 표시했습니다.","h":"성장 시스템","g":"공략","sub":"RTG · 환영술 · 팔괘 · 경맥 · 염원","ic":"成"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 공략</div>
+  <h1>성장 시스템 정리</h1>
+  <p class="lead">공식 발표, 비공개 테스트(CBT), 전작 천상비M에서 확인된 내용을 <b>출처별로 구분</b>해 정리했습니다. 출시 뒤 실제 수치와 화면이 확인되는 대로 하나씩 채웁니다.</p>
+  <div class="row" style="margin-top:6px"><span class="tag j">공식</span><span class="tag g">CBT 확인</span><span class="tag">이름 공개</span><span class="tag r">전작 기준</span></div>
+ </div>
+ <div class="grid g2" style="margin-top:24px">{{SYSTEMS}}</div>
+ <div class="card"><h3>출시 첫 주 성장 순서 (추천)</h3>
+  <ol style="padding-left:1.2em;margin:0"><li>사전예약 · 사전 생성 · 방파 보상의 소환권부터 모두 열기</li><li>메인 이야기를 따라 레벨과 지역을 열면서, RTG 특성상 다양한 몬스터와 싸워 두기</li><li>일일 던전이 열리면 매일 빠짐없이 — <a href="/homework/">숙제표</a>에 등록</li><li>무한의 탑은 막히는 층까지 한 번 올라가 층별 보상 챙기기</li><li>낮은 품질 장비도 바로 팔지 말고 강화 · 재련 재료로 쓰일지 확인</li></ol>
+  <p class="note">추천 순서는 공개된 시스템 구성에서 나온 일반적인 판단입니다. 출시 후 실제 효율이 다르면 바로 고칩니다.</p>
+ </div>
+ <p class="src">출처: 천상비M2 공식 페이지, 세시소프트 보도자료(2026.11.02 · 11.12 · 11.27), 전작 천상비M 스토어 소개</p>
+</div>
