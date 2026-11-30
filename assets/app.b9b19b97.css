@@ -384,3 +384,10 @@ footer a:hover{text-decoration:underline}
 .tiers img{width:100%;aspect-ratio:213/523;object-fit:cover;border-radius:4px;border:1px solid #2a2822;background:#111}
 .tiers figcaption{font:700 13px "Noto Serif KR",serif;margin-top:6px;color:var(--gold)}
 @media (max-width:600px){.tiers{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.tiers figure{scroll-snap-align:start}}
+
+.cal{display:grid;gap:10px;margin-top:6px}
+.calr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line2);border-radius:6px;background:#ffffff05}
+.calt b{display:block;font-size:16px}.calt small{color:var(--gold);font-size:13.5px}
+.calb{display:flex;gap:8px;flex-shrink:0}.calb .btn{min-height:44px}
+.calall{width:100%;min-height:52px}
+@media(max-width:520px){.calr{flex-direction:column;align-items:stretch}.calb .btn{flex:1}}

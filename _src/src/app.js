@@ -288,4 +288,16 @@ function drawProg(){var B=$('#prog');if(!B)return;var a=prog('start'),r=prog('re
 $$('[data-list]').forEach(hydrateList);refresh();ach();
 var cur=location.pathname,HOME=(window.PREFIX||'')+'/';$$('.ddm a,.drawer a,.tabbar a').forEach(function(a){var h=a.getAttribute('href');if(h===cur||(h!==HOME&&h!=='#'&&cur.indexOf(h)===0)){a.classList.add('on');var dd=a.closest('.dd');if(dd)dd.classList.add('on')}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){});
+
+/* 폰 달력에 알림 넣기 (.ics + 구글 캘린더) */
+(function(){var B=document.getElementById('cal');if(!B)return;var T=D.t;
+ var EV=[{id:'pc',n:'캐릭터 · 방파 사전 생성',s:T.precreate,m:60,d:'이름 선점 · 방파 개설. 보상: 환영술 소환권 · 팔괘 소환권'},{id:'pr',n:'사전예약 마감 3시간 전',s:'2026-12-07T21:00:00+09:00',m:179,d:'7일 자정 마감. 아직 안 했다면 공식 + 스토어 사전예약 둘 다'},{id:'ln',n:'정식 출시',s:T.launch,m:60,d:'사전예약 쿠폰 문자 확인 · 우편함 비우기'}];
+ function z(iso,add){return new Date(new Date(iso).getTime()+(add||0)*6e4).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}
+ function ics(list){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ganghonote//KO','CALSCALE:GREGORIAN'];list.forEach(function(e){L.push('BEGIN:VEVENT','UID:'+e.id+'-cheonsangbim2@ganghonote.com','DTSTAMP:'+z(new Date().toISOString()),'DTSTART:'+z(e.s),'DTEND:'+z(e.s,e.m),'SUMMARY:천상비M2 '+e.n,'DESCRIPTION:'+e.d+' — ganghonote.com','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:천상비M2 '+e.n+' 30분 전','END:VALARM','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\r\n')}
+ function dl(list,name){var b=new Blob([ics(list)],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);ls('cal',1);toast('달력 파일을 열면 일정이 추가돼요')}
+ function g(e){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('천상비M2 '+e.n)+'&dates='+z(e.s)+'/'+z(e.s,e.m)+'&details='+encodeURIComponent(e.d+' — ganghonote.com')}
+ var t=Date.now(),live=EV.filter(function(e){return new Date(e.s).getTime()+e.m*6e4>t});
+ if(!live.length){B.innerHTML='<p class="small mute">출시 일정이 모두 지났습니다.</p>';return}
+ B.innerHTML=live.map(function(e){return '<div class="calr"><div class="calt"><b>'+esc(e.n)+'</b><small>'+esc(fmtKst(e.s))+' · '+dday(e.s)+'</small></div><div class="calb"><button type="button" class="btn sm" data-ics="'+e.id+'">달력 파일</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+g(e)+'">구글 캘린더</a></div></div>'}).join('')+(live.length>1?'<button type="button" class="btn gold calall" data-ics="all">'+live.length+'개 한 번에 넣기</button>':'');
+ B.addEventListener('click',function(e){var b=e.target.closest('[data-ics]');if(!b)return;var k=b.dataset.ics;dl(k==='all'?live:live.filter(function(x){return x.id===k}),k==='all'?'cheonsangbim2-schedule.ics':'cheonsangbim2-'+k+'.ics');burst()})})();
 })();

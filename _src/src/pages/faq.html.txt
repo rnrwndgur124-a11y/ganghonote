@@ -3,7 +3,7 @@
  <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 공략</div>
   <h1>자주 묻는 질문</h1>
   <p class="lead">공식 발표에 근거한 답만 적었습니다. 아직 발표되지 않은 건 '미정'이라고 그대로 씁니다.</p>
-  <span class="upd">2026년 11월 27일 기준</span>
+  <span class="upd">2026년 12월 1일 기준</span>
  </div>
  <div style="margin-top:22px;max-width:860px" id="faqList">
   <details class="fq" open><summary>언제 출시하나요?</summary><div>2026년 12월 8일(화) 오후 3시입니다. 하루 전인 12월 7일(월) 오전 11시부터 캐릭터와 방파를 미리 만들 수 있습니다.</div></details>
@@ -12,6 +12,9 @@
   <details class="fq"><summary>사전예약 쿠폰은 어떻게 받나요?</summary><div>공식 사전예약 때 적은 휴대전화 번호로 문자가 옵니다. 문자가 안 오면 스팸함을 먼저 보고, 그래도 없으면 고객센터(cs@sesisoft.com)에 문의하세요. 받은 보상은 <a href="/rewards/">보상 체크</a>에 표시해 두면 편합니다.</div></details>
   <details class="fq"><summary>사전예약을 못 했는데 지금 해도 되나요?</summary><div>공식 사전예약 기간은 12월 7일까지로 늘었습니다. 그 전이면 아직 됩니다. 스토어 사전예약까지 하면 11회 소환권 선택상자가 추가됩니다.</div></details>
   <details class="fq"><summary>사전 생성하면 뭘 주나요?</summary><div>캐릭터를 미리 만들면 환영술 소환권, 방파를 미리 만들거나 가입하면 팔괘 소환권을 줍니다. 방파 가입 인증 이벤트로 구글 플레이 기프트카드 추첨도 있습니다.</div></details>
+  <details class="fq"><summary>사전 생성 · 출시 시간을 놓치지 않으려면?</summary><div><a href="/schedule/">일정 페이지</a>의 「폰 달력에 알림 넣기」를 누르면 12월 7일 오전 11시 사전 생성, 12월 7일 사전예약 마감, 12월 8일 오후 3시 출시가 휴대폰 달력에 들어가고 30분 전에 알림이 울립니다.</div></details>
+  <details class="fq"><summary>방파 사전 이벤트는 뭘 주나요?</summary><div>방파를 미리 만들거나 가입하면 팔괘 소환권을 줍니다. 여기에 방파 가입 인증 이벤트(추첨, 구글 플레이 기프트카드)와, 정해진 방파원 모집 조건을 채운 방파 가운데 추첨해 소속원 전원에게 게임 아이템을 주는 이벤트가 있습니다. 모집 인원 · 경품 금액은 공식 네이버 게임 라운지 안내 기준이며, 소환권 수량은 아직 발표되지 않았습니다.</div></details>
+  <details class="fq"><summary>서버는 몇 개고, 하루 초기화는 몇 시인가요?</summary><div>12월 1일 기준 서버 이름 · 개수와 일일 초기화 시각은 발표되지 않았습니다. 발표되면 바로 고치고, <a href="/homework/">오늘의 숙제</a>의 초기화 시각 기본값도 맞춰 둡니다. 그 전까지는 숙제 화면에서 초기화 시각을 직접 고를 수 있습니다.</div></details>
   <details class="fq"><summary>직업은 뭐가 있나요? 나중에 바꿀 수 있나요?</summary><div>검 · 도 · 창 · 조 네 가지입니다. 직업 변경 가능 여부는 아직 발표되지 않았습니다. 고민되면 <a href="/classes/test/">직업 추천 테스트</a>를 해 보세요.</div></details>
   <details class="fq"><summary>정파와 사파는 언제 고르나요?</summary><div>캐릭터를 만든 뒤에 고릅니다. 방파는 고른 진영 안에서 만들거나 가입합니다. 진영을 바꿀 수 있는지는 아직 발표되지 않았습니다.</div></details>
   <details class="fq"><summary>전작 천상비M과 뭐가 다른가요?</summary><div>회사 설명에 따르면 사냥과 아이템 파밍 구조를 강화했고, 게임 시스템과 편의성을 전반적으로 손봤습니다. RTG 실시간 성장은 그대로 이어집니다. 성장 요소로는 환영술 · 팔괘 · 경맥 · 염원이 소개됐습니다.</div></details>
