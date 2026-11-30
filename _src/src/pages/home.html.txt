@@ -53,6 +53,8 @@
       <a class="tile" href="/homework/"><span class="ic r">課</span><div><h3>오늘의 숙제</h3><p>캐릭터 여러 개, 일일·주간 숙제를 한 화면에. 초기화 시각 맞춤.</p></div></a>
       <a class="tile" href="/rewards/"><span class="ic r">賞</span><div><h3>보상 · 쿠폰 수령 체크</h3><p>사전예약 · 스토어 · 사전 생성 · 방파 보상을 빠짐없이 받았는지.</p></div><span class="tag r" id="tileRw"></span></a>
       <a class="tile" href="/daily/"><span class="ic">問</span><div><h3>오늘의 퀴즈 · 출석</h3><p>매일 0시에 바뀌는 5문제. 연속 기록과 출석 도장, 업적.</p></div></a>
+      <a class="tile" href="/enhance/"><span class="ic r">鍊</span><div><h3>강화 시뮬레이터</h3><p>목표 강화까지 평균 몇 번, 재료 얼마, 깨질 확률까지. 직접 눌러 보기도.</p></div><span class="tag g">NEW</span></a>
+      <a class="tile" href="/summon/"><span class="ic">召</span><div><h3>소환 확률 계산기</h3><p>환영술 · 팔괘, 몇 번 뽑으면 나올지 숫자로. 내 소환권 횟수 자동 합산.</p></div></a>
       <a class="tile" href="/classes/test/"><span class="ic">武</span><div><h3>직업 추천 테스트</h3><p>질문 6개로 검 · 도 · 창 · 조 중 내 손에 맞는 무기를.</p></div></a>
       <a class="tile" href="/vote/"><span class="ic">票</span><div><h3>이번 주 투표</h3><p>다들 무슨 직업, 정파 · 사파 어디로 가는지 익명으로.</p></div></a>
       <a class="tile" href="/start/"><span class="ic j">備</span><div><h3>출시 준비 체크리스트</h3><p>사전예약부터 첫 접속까지 놓치기 쉬운 순서대로.</p></div></a>

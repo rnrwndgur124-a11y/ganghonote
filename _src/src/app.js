@@ -214,6 +214,69 @@ function drawProg(){var B=$('#prog');if(!B)return;var a=prog('start'),r=prog('re
  if(/^(127\.|localhost)/.test(location.hostname))return;unlock().then(function(){owner()?draw():count()});
 })();
 
+
+/* ── 강화 시뮬레이터 ── */
+(function(){var T=$('#enTable');if(!T)return;var E=D.enh||{},PR=E.presets||[];if(E.official)PR=[E.official].concat(PR);
+ var st=ls('enh')||{};var rows,pk;
+ function load(k){var p=PR.filter(function(x){return x.k===k})[0]||PR[0];pk=p.k;rows=(k==='custom'&&st.custom?st.custom:p.rows).map(function(r){return r.slice()});$('#enNote').textContent=p.src?'출처: '+p.src+(p.k==='orig'?' — 천상비M2 확률이 아닙니다. 계산기 사용 예시입니다.':''):'칸을 눌러 숫자를 바꾸세요. 성공·하락·초기화·파괴를 뺀 나머지는 자동으로 유지가 됩니다.'}
+ var ps=$('#enPreset');ps.innerHTML=PR.map(function(p){return '<option value="'+p.k+'">'+esc(p.n)+'</option>'}).join('');
+ try{var q=new URLSearchParams(location.search).get('t');if(q){st.custom=JSON.parse(atob(q));ls('enh',st);ps.value='custom'}}catch(e){}
+ load(ps.value=st.k&&PR.some(function(p){return p.k===st.k})?st.k:ps.value);
+ function fix(r){var o=r[0]+r[2]+r[3]+r[4];if(o>100){r[1]=0}else r[1]=+(100-o).toFixed(4);return r}
+ function table(){T.tBodies[0].innerHTML=rows.map(function(r,i){fix(r);return '<tr><th class="num">+'+i+' → +'+(i+1)+'</th>'+[0,1,2,3,4,5].map(function(j){return '<td><input type="number" min="0" max="'+(j<5?100:9999)+'" step="0.01" data-i="'+i+'" data-j="'+j+'" value="'+r[j]+'" style="width:'+(j===5?64:70)+'px;min-height:38px;padding:0 6px'+(j===1?';opacity:.55" readonly tabindex="-1" title="자동 계산':'')+'"></td>'}).join('')+'</tr>'}).join('');
+  var f=$('#enFrom'),t=$('#enTo'),fv=+f.value||0,tv=+t.value||rows.length;f.innerHTML=rows.map(function(_,i){return '<option value="'+i+'">+'+i+'</option>'}).join('');t.innerHTML=rows.map(function(_,i){return '<option value="'+(i+1)+'">+'+(i+1)+'</option>'}).join('');f.value=Math.min(fv,rows.length-1);t.value=Math.min(Math.max(tv,+f.value+1),rows.length);calc()}
+ T.addEventListener('change',function(e){var x=e.target;if(!x.dataset.i)return;var v=Math.max(0,+x.value||0);rows[+x.dataset.i][+x.dataset.j]=v;if(pk!=='custom'){ps.value='custom';pk='custom'}st.custom=rows;st.k='custom';ls('enh',st);table()});
+ ps.onchange=function(){load(ps.value);st.k=pk;ls('enh',st);table();reset()};
+ $('#enAdd').onclick=function(){rows.push(rows[rows.length-1].slice());pk='custom';ps.value='custom';st.custom=rows;st.k='custom';ls('enh',st);table()};
+ $('#enDel').onclick=function(){if(rows.length>1){rows.pop();pk='custom';ps.value='custom';st.custom=rows;st.k='custom';ls('enh',st);table()}};
+ $('#enShare').onclick=function(){copy(location.origin+location.pathname+'?t='+btoa(JSON.stringify(rows)));toast('확률표 링크를 복사했어요')};
+ ['#enFrom','#enTo','#enProt','#enProtCost'].forEach(function(s){$(s).addEventListener('change',function(){calc();reset()})});
+ function P(i){var r=rows[i],pr=$('#enProt').checked;var s=r[0]/100,k=r[1]/100,d=r[2]/100,z=r[3]/100,x=r[4]/100;if(pr){k+=d+x;d=0;x=0}var tot=s+k+d+z+x||1;return {s:s/tot,k:k/tot,d:d/tot,z:z/tot,x:x/tot,c:r[5]+(pr?(+$('#enProtCost').value||0):0)}}
+ function solve(from,to,val){/* val(i) = 한 번 누를 때 더하는 값. 상태 0..to-1 미지수, to=성공(0), 파괴=0 */var n=to,A=[],b=[];for(var i=0;i<n;i++){A.push(new Array(n).fill(0));b.push(0)}
+  for(i=0;i<n;i++){var p=P(i);A[i][i]+=1;b[i]=val(i,p);if(i+1<n)A[i][i+1]-=p.s;A[i][i]-=p.k;if(i>0)A[i][i-1]-=p.d;else A[i][i]-=p.d;A[i][0]-=p.z}
+  for(var c=0;c<n;c++){var m=c;for(var r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;var t=A[c];A[c]=A[m];A[m]=t;t=b[c];b[c]=b[m];b[m]=t;if(Math.abs(A[c][c])<1e-12)return null;for(r=0;r<n;r++){if(r===c)continue;var f=A[r][c]/A[c][c];if(!f)continue;for(var k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+  return b.map(function(v,i){return v/A[i][i]})[from]}
+ function okProb(from,to){var n=to,A=[],b=[];for(var i=0;i<n;i++){A.push(new Array(n).fill(0));b.push(0)}for(i=0;i<n;i++){var p=P(i);A[i][i]+=1;if(i+1<n)A[i][i+1]-=p.s;else b[i]+=p.s;A[i][i]-=p.k;if(i>0)A[i][i-1]-=p.d;else A[i][i]-=p.d;A[i][0]-=p.z}
+  for(var c=0;c<n;c++){var m=c;for(var r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;var t=A[c];A[c]=A[m];A[m]=t;t=b[c];b[c]=b[m];b[m]=t;if(Math.abs(A[c][c])<1e-12)return 0;for(r=0;r<n;r++){if(r===c)continue;var f=A[r][c]/A[c][c];if(!f)continue;for(var k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}return b[from]/A[from][from]}
+ function fmt(v){return v==null||!isFinite(v)?'∞':v>=1e6?(v/1e4).toFixed(0)+'만':v>=100?Math.round(v).toLocaleString():v.toFixed(1)}
+ function one(i){var p=P(i),u=Math.random();if(u<p.s)return 's';u-=p.s;if(u<p.k)return 'k';u-=p.k;if(u<p.d)return 'd';u-=p.d;if(u<p.z)return 'z';return 'x'}
+ function calc(){var f=+$('#enFrom').value,t=+$('#enTo').value;if(t<=f){t=f+1;$('#enTo').value=t}
+  var ok=okProb(f,t),tr=solve(f,t,function(){return 1}),mt=solve(f,t,function(i,p){return p.c});
+  $('#kTry').textContent=fmt(tr)+'회';$('#kOk').textContent=(ok*100).toFixed(ok>.999?1:2)+'%';$('#kMat').textContent=fmt(mt)+'개';$('#kBreak').textContent=((1-ok)*100).toFixed(2)+'%';
+  var N=10000,res=[],brk=0,cap=200000;for(var n=0;n<N;n++){var lv=f,c=0;while(lv<t&&c<cap){var o=one(lv);c++;if(o==='s')lv++;else if(o==='d')lv=Math.max(0,lv-1);else if(o==='z')lv=0;else if(o==='x'){brk++;lv=-1;break}}if(lv>=t)res.push(c)}
+  res.sort(function(a,b){return a-b});var q=function(x){return res.length?res[Math.min(res.length-1,Math.floor(res.length*x))]:'-'};
+  var mx=res.length?res[res.length-1]:1,bins=8,w=Math.max(1,Math.ceil(q(.98)/bins)),h=new Array(bins).fill(0);res.forEach(function(v){h[Math.min(bins-1,Math.floor((v-1)/w))]++});var hm=Math.max.apply(null,h)||1;
+  $('#enDist').innerHTML='<div class="row small" style="justify-content:space-between;margin-bottom:8px"><span>운 좋은 10% <b class="num">'+q(.1)+'회</b></span><span>보통 <b class="num">'+q(.5)+'회</b></span><span>운 나쁜 10% <b class="num">'+q(.9)+'회</b></span></div>'+
+   h.map(function(v,i){return '<div class="row" style="gap:8px;flex-wrap:nowrap;margin:3px 0"><span class="num mute" style="width:84px;font-size:12px">'+(i*w+1)+'~'+(i===bins-1?'':(i+1)*w)+'회</span><div class="bar" style="flex:1;height:12px"><i style="width:'+(v/hm*100)+'%"></i></div><span class="num mute" style="width:42px;text-align:right;font-size:12px">'+(v/N*100).toFixed(1)+'%</span></div>'}).join('')+(brk?'<p class="small" style="color:#ff8a75;margin:8px 0 0">1만 번 중 '+brk.toLocaleString()+'번 파괴</p>':'')}
+ var L={lv:0,c:0,m:0,auto:null};function reset(){if(L.auto){clearInterval(L.auto);L.auto=null;$('#enAuto').textContent='목표까지 자동'}L.lv=+$('#enFrom').value;L.c=0;L.m=0;$('#enLog').innerHTML='';ui()}
+ function ui(){var b=$('#enLv');b.textContent=L.lv<0?'파괴':'+'+L.lv;b.style.color=L.lv<0?'#ff8a75':L.lv>=+$('#enTo').value?'var(--gold)':'';$('#enStat').textContent='시도 '+L.c.toLocaleString()+'회 · 재료 '+L.m.toLocaleString()+'개'}
+ var NM={s:['성공','var(--jade)'],k:['유지','var(--mute)'],d:['하락','#ff8a75'],z:['초기화','#ff8a75'],x:['파괴','#ff5a43']};
+ function hit(quiet){var t=+$('#enTo').value;if(L.lv<0||L.lv>=t)return false;var o=one(L.lv),from=L.lv;L.c++;L.m+=P(L.lv).c;if(o==='s')L.lv++;else if(o==='d')L.lv=Math.max(0,L.lv-1);else if(o==='z')L.lv=0;else if(o==='x')L.lv=-1;
+  if(!quiet||o!=='k'){var lg=$('#enLog');lg.insertAdjacentHTML('afterbegin','<div><span class="num mute">'+L.c+'회</span> +'+from+' → <b style="color:'+NM[o][1]+'">'+NM[o][0]+'</b>'+(L.lv>=0?' (+'+L.lv+')':'')+'</div>');if(lg.children.length>60)lg.lastChild.remove()}
+  ui();var b=$('#enLv');b.animate&&b.animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:220});
+  if(L.lv>=t){burst();toast('+'+t+' 달성! '+L.c+'번 만에 🎉');return false}if(L.lv<0){toast('장비가 파괴됐어요…');return false}return true}
+ $('#enTry').onclick=function(){if(L.lv<0||L.lv>=+$('#enTo').value)reset();hit()};
+ $('#enReset').onclick=reset;
+ $('#enAuto').onclick=function(){if(L.auto){clearInterval(L.auto);L.auto=null;this.textContent='목표까지 자동';return}if(L.lv<0||L.lv>=+$('#enTo').value)reset();var me=this;me.textContent='멈추기';L.auto=setInterval(function(){for(var i=0;i<3;i++)if(!hit(true)){clearInterval(L.auto);L.auto=null;me.textContent='목표까지 자동';break}},60)};
+ table();reset();
+})();
+
+/* ── 소환 계산기 ── */
+(function(){var Pn=$('#smP');if(!Pn)return;var S=ls('summon')||{};['smP','smN','smK'].forEach(function(k){if(S[k])$('#'+k).value=S[k]});
+ function lnC(n,k){var s=0;for(var i=1;i<=k;i++)s+=Math.log(n-k+i)-Math.log(i);return s}
+ function atLeast(n,p,k){if(k<=0)return 1;if(p<=0)return 0;if(p>=1)return n>=k?1:0;var s=0;for(var i=0;i<k&&i<=n;i++)s+=Math.exp(lnC(n,i)+i*Math.log(p)+(n-i)*Math.log(1-p));return Math.max(0,1-s)}
+ function pct(x){return x>=.9999?'99.99%+':(x*100).toFixed(x<.01?3:1)+'%'}
+ function calc(){var p=Math.min(1,Math.max(0,(+Pn.value||0)/100)),n=Math.max(1,Math.floor(+$('#smN').value||1)),k=Math.max(1,Math.floor(+$('#smK').value||1));S={smP:Pn.value,smN:n,smK:k};ls('summon',S);
+  $('#sm1').textContent=pct(1-Math.pow(1-p,n));$('#smKk').textContent=pct(atLeast(n,p,k));$('#smE').textContent=(n*p).toFixed(n*p<10?2:0)+'개';$('#sm50').textContent=p>0?Math.ceil(Math.log(.5)/Math.log(1-p)).toLocaleString()+'회':'∞';
+  var marks=[11,55,110,220,550,1100];$('#smBars').innerHTML='<div class="small mute" style="margin-bottom:6px">횟수별 1개 이상 나올 확률</div>'+marks.map(function(m){var v=1-Math.pow(1-p,m);return '<div class="row" style="gap:8px;flex-wrap:nowrap;margin:4px 0"><span class="num mute" style="width:56px;font-size:12.5px">'+m+'회</span><div class="bar j" style="flex:1;height:12px"><i style="width:'+v*100+'%"></i></div><span class="num" style="width:62px;text-align:right;font-size:12.5px">'+pct(v)+'</span></div>'}).join('')}
+ ['#smP','#smN','#smK'].forEach(function(s){$(s).addEventListener('input',calc)});$$('[data-n]').forEach(function(b){b.onclick=function(){$('#smN').value=b.dataset.n;calc()}});
+ $('#smRoll').onclick=function(){var p=(+Pn.value||0)/100,n=Math.floor(+$('#smN').value||1),got=[];for(var i=1;i<=n;i++)if(Math.random()<p)got.push(i);$('#smOut').innerHTML=got.length?'<b style="color:var(--gold)">'+got.length+'개</b> 나왔어요 · 첫 등장 '+got[0]+'번째':'<b style="color:#ff8a75">0개</b> — '+n+'번 모두 꽝';if(got.length){burst()}};
+ var MINE=[['r_pre','사전예약 · 11회 소환권 상자',11],['r_store','스토어 사전예약 · 팔괘 11회 소환권',11]];
+ function mine(){$('#smMine').innerHTML=MINE.map(function(m){return chkHTML(m[0],m[1],'+'+m[2]+'회')}).join('');var t=MINE.filter(function(m){return isDone(m[0])}).reduce(function(a,m){return a+m[2]},0);$('#smMineN').textContent=t+'회';$('#smMineN').dataset.n=t}
+ document.addEventListener('click',function(e){if(e.target.closest('#smMine .chk'))setTimeout(mine,0)});$('#smMineN').onclick=function(){var t=+this.dataset.n;if(t){$('#smN').value=t;calc()}};
+ mine();calc();
+})();
+
 /* ── 시작 ── */
 $$('[data-list]').forEach(hydrateList);refresh();ach();
 var cur=location.pathname,HOME=(window.PREFIX||'')+'/';$$('.ddm a,.drawer a,.tabbar a').forEach(function(a){var h=a.getAttribute('href');if(h===cur||(h!==HOME&&h!=='#'&&cur.indexOf(h)===0)){a.classList.add('on');var dd=a.closest('.dd');if(dd)dd.classList.add('on')}});

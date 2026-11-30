@@ -73,6 +73,12 @@ async def main():
             await pg.goto(U + '/classes/test/')
             for i in range(6): await pg.click('.qopt >> nth=1')
             if not await pg.evaluate("!!document.querySelector('#tShare')"): fails.append(f'[{w}] 직업 테스트 결과가 안 나옴')
+            await pg.goto(U + '/enhance/'); await pg.wait_for_timeout(300)
+            k = await pg.evaluate("[document.querySelector('#kTry').textContent,document.querySelector('#kOk').textContent]")
+            if '-' in k[0] or '%' not in k[1]: fails.append(f'[{w}] 강화 계산 결과 없음 {k}')
+            for i in range(3): await pg.click('#enTry')
+            await pg.goto(U + '/summon/'); await pg.wait_for_timeout(200)
+            if await pg.evaluate("document.querySelector('#sm1').textContent") != '19.8%': fails.append(f'[{w}] 소환 계산 틀림')
             if errs: fails.append(f'[{w}] 상호작용 중 JS 오류 {errs}')
             if SHOTS:
                 await pg.goto(U + '/'); await pg.wait_for_timeout(300); await pg.screenshot(path=os.path.join(SHOTS, f'{w}home-used.png'), full_page=True)

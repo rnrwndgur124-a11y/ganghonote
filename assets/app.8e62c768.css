@@ -285,3 +285,4 @@ footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:1000px){.prog{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:700px){.hero .moon{width:110px;top:18px;right:-18px;opacity:.55}.hsub{max-width:none}.kick{letter-spacing:.1em;font-size:12px}}
+@media (max-width:600px){#enTable input{width:54px!important;font-size:15px}#enTable th,#enTable td{padding:8px 4px}#enLv{font-size:40px!important;min-width:86px!important}}

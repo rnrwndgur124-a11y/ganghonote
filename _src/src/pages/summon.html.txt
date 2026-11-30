@@ -1,0 +1,25 @@
+{"title":"천상비M2 소환 확률 계산기 — 환영술 · 팔괘 몇 번 뽑으면 나올까","desc":"천상비M2 환영술 · 팔괘 소환 계산기. 확률과 소환 횟수를 넣으면 한 번 이상 나올 확률, 원하는 개수가 나올 확률, 평균 필요 횟수를 바로 계산합니다. 사전예약 · 사전 생성 소환권으로 몇 번 돌릴 수 있는지도 함께.","h":"소환 계산기","g":"도구","sub":"환영술 · 팔괘 뽑기 확률 계산","ic":"召"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>소환 확률 계산기</h1>
+  <p class="lead">"0.5% 짜리를 100번 뽑으면 나올까?" 같은 질문에 숫자로 답합니다. 환영술 · 팔괘 공식 확률이 공개되면 등급별 값을 바로 채워 넣습니다.</p>
+  <span class="upd">공식 소환 확률: 12월 8일 출시 때 공개 예정</span>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div class="card">
+   <h3>계산</h3>
+   <label class="small mute">원하는 등급의 확률 (%)</label><input type="number" id="smP" value="1" min="0.0001" max="100" step="0.01" style="width:100%;margin:4px 0 12px">
+   <label class="small mute">소환 횟수</label><div class="row" style="margin:4px 0 6px"><input type="number" id="smN" value="22" min="1" max="100000" style="flex:1"><button class="btn sm ghost" data-n="11">11</button><button class="btn sm ghost" data-n="55">55</button><button class="btn sm ghost" data-n="110">110</button><button class="btn sm ghost" data-n="220">220</button></div>
+   <label class="small mute">원하는 개수</label><input type="number" id="smK" value="1" min="1" max="999" style="width:100%;margin:4px 0 0">
+   <div class="kpi" style="margin-top:16px"><div><small>1개 이상 나올 확률</small><b class="num" id="sm1">-</b></div><div><small>원하는 개수 이상</small><b class="num" id="smKk">-</b></div><div><small>평균 기대 개수</small><b class="num" id="smE">-</b></div><div><small>50% 넘기는 횟수</small><b class="num" id="sm50">-</b></div></div>
+   <div id="smBars" style="margin-top:16px"></div>
+   <div class="row" style="margin-top:14px"><button class="btn" id="smRoll">이 횟수로 직접 뽑아 보기</button></div><div id="smOut" class="small" style="margin-top:10px"></div>
+  </div>
+  <div>
+   <div class="card"><h3>내 소환권으로 몇 번?</h3><p class="small mute">사전예약 · 사전 생성 보상 기준. 받은 것만 체크하세요.</p>
+    <div id="smMine"></div><div class="row" style="justify-content:space-between;margin-top:8px"><b>확실한 횟수</b><span class="serif num" style="font-size:22px;font-weight:900" id="smMineN">0회</span></div>
+    <p class="note">사전 생성 · 방파 소환권은 수량이 아직 공지되지 않아 횟수에서 뺐습니다. 공지되면 더합니다.</p></div>
+   <div class="card"><h3>읽는 법</h3><ul class="dots"><li>확률 1%를 100번 뽑아도 한 번 이상 나올 확률은 약 63%입니다. 100번이면 반드시 나온다는 생각은 틀립니다.</li><li>"50% 넘기는 횟수"는 운이 보통인 사람이 처음 만날 때까지 걸리는 횟수입니다.</li><li>천장(일정 횟수 보장)이 공개되면 계산에 함께 넣습니다.</li></ul></div>
+  </div>
+ </div>
+</div>

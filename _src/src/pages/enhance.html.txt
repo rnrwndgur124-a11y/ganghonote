@@ -1,0 +1,44 @@
+{"title":"천상비M2 강화 시뮬레이터 · 기대값 계산기 — 몇 번 만에 붙을까","desc":"천상비M2 장비 강화 시뮬레이터. 단계별 성공 · 유지 · 하락 · 초기화 · 파괴 확률을 넣으면 목표 강화까지 평균 시도 횟수, 재료 · 은전 기대값, 파괴될 확률을 정확히 계산하고 직접 눌러 보는 강화 체험도 됩니다. 공식 확률은 출시 당일 바로 반영합니다.","h":"강화 시뮬레이터","g":"도구","sub":"몇 번 만에 붙을지 · 재료 기대값","ic":"鍊"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 도구</div>
+  <h1>강화 시뮬레이터</h1>
+  <p class="lead">목표 단계까지 <b>평균 몇 번</b> 눌러야 하는지, 재료가 <b>얼마나</b> 드는지, <b>깨질 확률</b>은 얼마인지 한 번에 계산합니다. 확률표를 직접 고칠 수 있고, 아래에서 실제로 눌러 볼 수도 있어요.</p>
+  <span class="upd" id="enhState">천상비M2 공식 강화 확률: 12월 8일 출시 때 공개 예정 · 공개되는 대로 바로 반영</span>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">확률표</h3><select id="enPreset" aria-label="확률표 고르기"></select></div>
+    <div class="tw"><table class="t" id="enTable"><thead><tr><th>단계</th><th>성공</th><th>유지</th><th>하락</th><th>초기화</th><th>파괴</th><th>재료/회</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="enNote"></p>
+    <div class="row"><button class="btn sm ghost" id="enAdd">단계 추가</button><button class="btn sm ghost" id="enDel">마지막 단계 빼기</button><button class="btn sm ghost" id="enShare">이 확률표 링크 복사</button></div>
+   </div>
+   <div class="card"><h3>직접 눌러 보기</h3><p class="small mute">위 확률표 그대로 굴립니다. 운을 미리 시험해 보세요.</p>
+    <div class="row" style="align-items:center;gap:14px"><div id="enLv" class="serif" style="font-size:54px;font-weight:900;min-width:110px;text-align:center;line-height:1;padding:14px;border-radius:14px;background:#0d0d10;border:1px solid var(--line2)">+0</div>
+     <div style="flex:1"><div class="row"><button class="btn" id="enTry">강화 1회</button><button class="btn ghost" id="enAuto">목표까지 자동</button><button class="btn ghost sm" id="enReset">처음부터</button></div><div class="small mute" style="margin-top:10px" id="enStat">시도 0회 · 재료 0개</div></div></div>
+    <div id="enLog" class="small" style="margin-top:12px;max-height:180px;overflow:auto"></div>
+   </div>
+  </div>
+  <div>
+   <div class="card" style="position:sticky;top:80px">
+    <h3>목표</h3>
+    <div class="row"><label class="small mute">현재 <select id="enFrom"></select></label><span class="mute">→</span><label class="small mute">목표 <select id="enTo"></select></label></div>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="enProt"> 방지 아이템 사용 (하락 · 파괴를 유지로 바꿈)</label>
+    <label class="small mute" style="display:block;margin-top:8px">방지 아이템 1개 값 (재료 환산) <input type="number" id="enProtCost" value="0" min="0" style="width:90px;min-height:38px"></label>
+    <div class="kpi" style="margin-top:16px">
+     <div><small>평균 시도</small><b class="num" id="kTry">-</b></div>
+     <div><small>성공할 확률</small><b class="num" id="kOk">-</b></div>
+     <div><small>재료 기대값</small><b class="num" id="kMat">-</b></div>
+     <div><small>파괴될 확률</small><b class="num" id="kBreak">-</b></div>
+    </div>
+    <h3 style="margin-top:20px;font-size:16px">1만 번 돌려 본 분포</h3>
+    <div id="enDist" class="small"></div>
+    <p class="note">평균 시도와 성공 확률은 모든 경우를 정확히 푼 값이고, 분포는 1만 번 직접 굴려 본 결과입니다.</p>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h2>강화 결과 다섯 가지</h2>
+  <ul class="dots"><li><b>성공</b> — 한 단계 오릅니다.</li><li><b>유지</b> — 재료만 쓰고 그대로입니다.</li><li><b>하락</b> — 한 단계 내려갑니다. 높은 단계에서 하락이 섞이면 평균 시도가 급격히 늘어납니다.</li><li><b>초기화</b> — +0으로 돌아갑니다.</li><li><b>파괴</b> — 장비가 사라집니다. 이 계산기는 파괴되면 그 장비로는 목표 실패로 칩니다.</li></ul>
+  <p>천상비 시리즈는 원작부터 단계가 올라갈수록 실패 결과가 늘어나는 구조였습니다. 원작 PC 「新 천상비」 안내에 따르면 무기 · 방어구는 0~3단계는 성공과 유지만, 3~6단계는 하락이 더해지고, 6단계 이상은 초기화와 파괴까지 생깁니다. 그래서 "성공 확률만 보고 감으로 누르는 것"과 실제 기대값의 차이가 큽니다. 천상비M2 확률표가 공개되면 이 페이지 기본값을 바로 바꿉니다.</p>
+  <p class="src">원작 예시 확률 출처: 新 천상비 공식 홈페이지 상품정보 · 확률 안내</p>
+ </div>
+</div>
