@@ -1,33 +1,22 @@
 {"title":"천상비M2 강호노트 | 출시일·사전예약 보상·직업 추천·숙제 체크","desc":"천상비M2 비공식 팬 사이트. 12월 8일 오후 3시 정식 출시 카운트다운, 사전예약·사전 생성 보상 수령 체크, 검·도·창·조 직업 추천, 성장 시스템 정리, 여러 캐릭터 숙제표와 매일 퀴즈까지.","h":"홈"}
-<section class="hero">
-  <div class="moon" aria-hidden="true"></div>
-  <canvas id="petals" aria-hidden="true"></canvas>
-  <svg class="mtn" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a44"/><stop offset="1" stop-color="#121216"/></linearGradient>
-      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24242b"/><stop offset="1" stop-color="#0e0e11"/></linearGradient>
-      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16161a"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
-    </defs>
-    <path fill="url(#m1)" opacity=".55" d="M0 330 L90 250 L150 290 L240 170 L300 230 L360 200 L430 120 L520 240 L600 210 L690 280 L780 190 L860 250 L940 160 L1010 230 L1090 180 L1180 260 L1260 200 L1350 270 L1440 220 V600 H0Z"/>
-    <path fill="url(#m2)" opacity=".85" d="M0 420 L70 380 L160 400 L250 300 L330 360 L420 330 L500 390 L590 320 L680 380 L760 340 L850 410 L960 300 L1040 370 L1130 330 L1230 400 L1320 350 L1440 390 V600 H0Z"/>
-    <path fill="url(#m3)" d="M0 500 L120 460 L230 490 L340 440 L470 500 L600 470 L720 510 L860 450 L990 500 L1110 470 L1250 510 L1360 480 L1440 500 V600 H0Z"/>
-    <g fill="#0a0a0c"><path d="M1130 470 l4 -40 l4 40z"/><path d="M1150 476 l3 -28 l3 28z"/><rect x="1102" y="442" width="34" height="5" rx="1"/><path d="M1096 444 h46 l-6 -9 h-34z"/><rect x="1108" y="447" width="22" height="20"/></g>
-  </svg>
-  <div class="mist" aria-hidden="true"></div>
+<section class="hero hx">
+  <div class="hx-bg" aria-hidden="true"></div>
+  <div class="hx-ink" aria-hidden="true"></div>
+  <p class="hx-v serif" aria-hidden="true">그 무엇과도<br>비할 수 없을 것이다</p>
   <div class="wrap">
-    <div class="kick">MMORTG · 정통 무협 · 비공식 팬 사이트</div>
+    <div class="kick">천상비M2 · 정통 무협 MMORTG</div>
     <h1 class="htitle">천상비<em>M2</em></h1>
-    <p class="hsub">송나라 강호, 검·도·창·조. 사전예약 보상부터 첫날 숙제까지 — 출시 날 헤매지 않게 미리 챙겨 두세요.</p>
+    <p class="hsub">송나라 강호, 네 자루의 무기. 사전예약 보상부터 첫날 숙제까지 — 출시 날 헤매지 않도록 미리 챙겨 두세요.</p>
     <div class="cdl"><span class="live" id="cdTag">정식 출시까지</span><b id="cdWhen">12월 8일(화) 오후 3시</b></div>
     <div class="cd" id="cd" data-to="2026-12-08T15:00:00+09:00"><div><b>--</b><span>일</span></div><div><b>--</b><span>시간</span></div><div><b>--</b><span>분</span></div><div><b>--</b><span>초</span></div></div>
-    <div class="row"><a class="btn" href="/start/">출시 준비 체크하기</a><a class="btn ghost" href="/classes/test/">내 직업 찾기</a></div>
+    <div class="row"><a class="btn" href="/start/">출시 준비 체크하기</a><a class="btn ghost" href="/classes/test/">내 무기 찾기</a></div>
   </div>
 </section>
 <div class="wrap">
   <div class="facts">
     <div><small>정식 출시</small><b>12.08 (화) 15:00</b></div>
     <div><small>캐릭터 사전 생성</small><b>12.07 (월) 11:00</b></div>
-    <div><small>사전예약 마감</small><b id="preDday">12.02 (수)</b></div>
+    <div><small>사전예약 마감</small><b id="preDday">12.07 (월)</b></div>
     <div><small>직업</small><b>검 · 도 · 창 · 조</b></div>
   </div>
 </div>
@@ -56,23 +45,38 @@
   <div class="wrap">
     <div class="sh"><div><span class="k">TOOLS</span><h2>매일 쓰는 도구</h2></div></div>
     <div class="grid">
-      <a class="tile" href="/homework/"><span class="ic r">課</span><div><h3>오늘의 숙제</h3><p>캐릭터 여러 개, 일일·주간 숙제를 한 화면에. 초기화 시각 맞춤.</p></div></a>
-      <a class="tile" href="/rewards/"><span class="ic r">賞</span><div><h3>보상 · 쿠폰 수령 체크</h3><p>사전예약 · 스토어 · 사전 생성 · 방파 보상을 빠짐없이 받았는지.</p></div><span class="tag r" id="tileRw"></span></a>
-      <a class="tile" href="/daily/"><span class="ic">問</span><div><h3>오늘의 퀴즈 · 출석</h3><p>매일 0시에 바뀌는 5문제. 연속 기록과 출석 도장, 업적.</p></div></a>
-      <a class="tile" href="/enhance/"><span class="ic r">鍊</span><div><h3>강화 시뮬레이터</h3><p>목표 강화까지 평균 몇 번, 재료 얼마, 깨질 확률까지. 직접 눌러 보기도.</p></div><span class="tag g">NEW</span></a>
-      <a class="tile" href="/summon/"><span class="ic">召</span><div><h3>소환 확률 계산기</h3><p>환영술 · 팔괘, 몇 번 뽑으면 나올지 숫자로. 내 소환권 횟수 자동 합산.</p></div></a>
-      <a class="tile" href="/classes/test/"><span class="ic">武</span><div><h3>직업 추천 테스트</h3><p>질문 6개로 검 · 도 · 창 · 조 중 내 손에 맞는 무기를.</p></div></a>
-      <a class="tile" href="/vote/"><span class="ic">票</span><div><h3>이번 주 투표</h3><p>다들 무슨 직업, 정파 · 사파 어디로 가는지 익명으로.</p></div></a>
-      <a class="tile" href="/start/"><span class="ic j">備</span><div><h3>출시 준비 체크리스트</h3><p>사전예약부터 첫 접속까지 놓치기 쉬운 순서대로.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_training_02.jpg)" href="/homework/"><span class="ic r">課</span><div><h3>오늘의 숙제</h3><p>캐릭터 여러 개, 일일·주간 숙제를 한 화면에. 초기화 시각 맞춤.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_landscape_02.jpg)" href="/rewards/"><span class="ic r">賞</span><div><h3>보상 · 쿠폰 수령 체크</h3><p>사전예약 · 스토어 · 사전 생성 · 방파 보상을 빠짐없이 받았는지.</p></div><span class="tag r" id="tileRw"></span></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_highland_01.jpg)" href="/daily/"><span class="ic">問</span><div><h3>오늘의 퀴즈 · 출석</h3><p>매일 0시에 바뀌는 5문제. 연속 기록과 출석 도장, 업적.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_training_01.jpg)" href="/enhance/"><span class="ic r">鍊</span><div><h3>강화 시뮬레이터</h3><p>목표 강화까지 평균 몇 번, 재료 얼마, 깨질 확률까지. 직접 눌러 보기도.</p></div><span class="tag g">NEW</span></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_landscape_03.jpg)" href="/summon/"><span class="ic">召</span><div><h3>소환 확률 계산기</h3><p>환영술 · 팔괘, 몇 번 뽑으면 나올지 숫자로. 내 소환권 횟수 자동 합산.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_city_01.jpg)" href="/classes/test/"><span class="ic">武</span><div><h3>직업 추천 테스트</h3><p>질문 6개로 검 · 도 · 창 · 조 중 내 손에 맞는 무기를.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_landscape_01.jpg)" href="/vote/"><span class="ic">票</span><div><h3>이번 주 투표</h3><p>다들 무슨 직업, 정파 · 사파 어디로 가는지 익명으로.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_landscape_02.jpg)" href="/start/"><span class="ic j">備</span><div><h3>출시 준비 체크리스트</h3><p>사전예약부터 첫 접속까지 놓치기 쉬운 순서대로.</p></div></a>
     </div>
+  </div>
+</section>
+
+<section class="band inkband">
+  <div class="wrap">
+    <div class="sh"><div><span class="k">四 武</span><h2>네 자루의 무기, 네 갈래의 길</h2></div><a href="/classes/">직업 자세히 →</a></div>
+    <div class="cls" id="clsHome">{{CLASSCARDS}}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><div><span class="k">實 時 成 長</span><h2>싸우는 방식이 곧 캐릭터가 된다</h2></div><a href="/systems/">성장 시스템 →</a></div>
+    <p class="lead" style="margin-top:-6px;margin-bottom:18px">천상비M2의 RTG는 레벨업 포인트를 나눠 찍지 않습니다. 전투에서 한 행동 하나하나가 그대로 능력치로 쌓입니다.</p>
+    <div class="rtg">{{RTG}}</div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><div><span class="k">CLASSES</span><h2>네 가지 무기, 네 가지 길</h2></div><a href="/classes/">직업 도감 →</a></div>
-    <div class="cls" id="clsHome"></div>
+    <div class="sh"><div><span class="k">江 湖 風 景</span><h2>강호 풍경</h2></div><span class="small mute">공식 공개 스크린샷</span></div>
   </div>
+  <div class="gal" tabindex="0" aria-label="공식 스크린샷 모음">{{GALLERY}}</div>
 </section>
 
 <section class="band" style="padding-top:0">

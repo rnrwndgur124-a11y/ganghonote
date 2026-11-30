@@ -15,7 +15,7 @@ function dday(iso){var a=kdayN(new Date(iso).getTime())-kdayN();return a>0?'D-'+
 
 /* ── 토스트 · 축하 ── */
 var tt;function toast(m){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
-function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var c=$('#fx');if(!c){c=document.createElement('canvas');c.id='fx';document.body.appendChild(c)}var W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),cols=['#d2402f','#d6b26e','#efe8da','#5fb59a'],ps=[];
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var c=$('#fx');if(!c){c=document.createElement('canvas');c.id='fx';document.body.appendChild(c)}var W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),cols=['#cfae6c','#e9d7b0','#b8332a','#f3e9d2'],ps=[];
  for(var i=0;i<90;i++)ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*12,vy:-Math.random()*15-6,r:Math.random()*5+3,c:cols[i%4],a:Math.random()*6,s:Math.random()*.3-.15});
  var f=0;(function loop(){x.clearRect(0,0,W,H);ps.forEach(function(p){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2.5,p.r*2,p.r/1.25);x.restore()});if(++f<110)requestAnimationFrame(loop);else x.clearRect(0,0,W,H)})()}
 
@@ -75,14 +75,14 @@ function badge(){var n=(D.rewards||[]).filter(function(r){return !isDone(r.id)})
 /* ── 직업 카드 (홈) ── */
 var WPN={sword:'<path d="M32 4l4 6v30h-8V10z"/><path d="M20 40h24v4H20z"/><path d="M30 44h4v12h-4z"/><circle cx="32" cy="58" r="3"/>',blade:'<path d="M26 6c10 4 14 14 12 34h-10z"/><path d="M20 40h24v4H20z"/><path d="M30 44h4v12h-4z"/><circle cx="32" cy="58" r="3"/>',spear:'<path d="M32 2l6 12-6 6-6-6z"/><path d="M30 20h4v42h-4z"/><path d="M26 20h12v3H26z"/>',claw:'<path d="M18 30c0-8 4-20 6-24 1 8 1 16 2 24z"/><path d="M28 30c0-10 3-22 5-26 1 9 1 18 2 26z"/><path d="M38 30c0-8 3-18 6-22 0 8 0 15 0 22z"/><rect x="16" y="30" width="30" height="14" rx="4"/><path d="M20 44h22l-3 14H23z"/>'};
 function wpn(k){return '<svg class="wpn" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">'+(WPN[k]||'')+'</svg>'}
-(function(){var h=$('#clsHome');if(!h)return;var mine=ls('test');h.innerHTML=(D.classes||[]).map(function(c){return '<a class="cl'+(mine&&mine.k===c.k?' pick':'')+'" href="/classes/#'+c.k+'"><span class="glyph">'+c.h+'</span>'+wpn(c.k)+'<h3>'+esc(c.n)+'</h3><div class="mg">'+esc(c.mg)+'</div><p>'+esc(c.one)+'</p>'+(mine&&mine.k===c.k?'<span class="tag g" style="position:absolute;top:14px;left:14px">내 테스트 결과</span>':'')+'</a>'}).join('')})();
+(function(){var t=ls('test');if(!t)return;$$('#clsHome .cl, #clsGrid .cl').forEach(function(c){if(c.dataset.k===t.k){c.classList.add('pick');c.insertAdjacentHTML('beforeend','<span class="tag g" style="position:absolute;top:14px;right:14px">내 테스트 결과</span>')}})})();
 $$('.cl .wpn-slot').forEach(function(s){s.outerHTML=wpn(s.dataset.k)});
 
 /* ── 직업 추천 테스트 ── */
 (function(){var B=$('#tst');if(!B)return;var Q=D.test||[],i=0,sc={};
  function q(){var x=Q[i];B.innerHTML='<div class="qhead"><span>질문 '+(i+1)+' / '+Q.length+'</span><span class="bar" style="width:120px"><i style="width:'+(i/Q.length*100)+'%"></i></span></div><p class="qq">'+esc(x.q)+'</p>'+x.a.map(function(a,j){return '<button class="qopt" data-j="'+j+'">'+esc(a[0])+'</button>'}).join('')}
  function res(){var C=D.classes,best=C.slice().sort(function(a,b){return (sc[b.k]||0)-(sc[a.k]||0)})[0],tot=Object.keys(sc).reduce(function(a,k){return a+sc[k]},0)||1;ls('test',{k:best.k,at:now()});ach();
-  B.innerHTML='<div class="qhead"><span>결과</span></div><div class="row" style="gap:18px;align-items:center;margin-bottom:10px"><div style="color:var(--gold);width:70px">'+wpn(best.k).replace('class="wpn"','class="wpn" style="width:70px;height:70px"')+'</div><div><small class="mute">당신에게 맞는 무기</small><h2 style="margin:0;font-size:40px">'+esc(best.n)+' <span class="serif mute" style="font-size:26px">'+best.h+'</span></h2><div class="mg" style="color:var(--red);font-weight:800">대표 무공 · '+esc(best.mg)+'</div></div></div><p>'+esc(best.d)+'</p>'+
+  B.innerHTML='<div class="qhead"><span>결과</span></div><div class="row" style="gap:18px;align-items:center;margin-bottom:10px"><img src="'+D.off+best.img+'" alt="" style="width:110px;height:130px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #2a2822;background:#121216" onerror="this.remove()"><div><small class="mute">당신에게 맞는 무기</small><h2 style="margin:0;font-size:40px">'+esc(best.n)+' <span class="serif mute" style="font-size:26px">'+best.h+'</span></h2><div class="mg" style="color:var(--red);font-weight:800">대표 무공 · '+esc(best.mg)+'</div></div></div><p>'+esc(best.d)+'</p>'+
   C.map(function(c){var p=Math.round((sc[c.k]||0)/tot*100);return '<div style="margin:8px 0"><div class="row small" style="justify-content:space-between"><b>'+esc(c.n)+'</b><span class="num mute">'+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('')+
   '<div class="row" style="margin-top:18px"><button class="btn" id="tShare">결과 공유</button><button class="btn ghost" id="tRe">다시 하기</button><a class="btn ghost" href="/classes/#'+best.k+'">'+esc(best.n)+' 자세히</a></div>';
   if(lsDone('s_cls')===false){}
@@ -189,7 +189,7 @@ function drawProg(){var B=$('#prog');if(!B)return;var a=prog('start'),r=prog('re
  $$('#tl li[data-d]').forEach(function(li){var x=li.dataset.d;li.className=x<d?'past':x===d?'now':''});var nx=$$('#tl li[data-d]').filter(function(li){return li.dataset.d>d})[0];if(nx&&!$('#tl li.now'))nx.classList.add('now')})();
 
 /* ── 직업 페이지: 내 결과 강조 ── */
-(function(){var g=$('#clsGrid');if(!g)return;var t=ls('test');if(t){var c=$('[data-k="'+t.k+'"]',g);if(c){c.classList.add('pick');c.insertAdjacentHTML('beforeend','<span class="tag g" style="position:absolute;top:14px;left:14px">내 테스트 결과</span>')}}})();
+
 
 /* ── 백업 ── */
 (function(){var O=$('#bkOut');if(!O)return;function dump(){var o={v:1,site:'ganghonote',at:new Date().toISOString(),d:{}};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(PFX)===0&&k!==PFX+'owner')o.d[k]=localStorage.getItem(k)}return o}

@@ -47,7 +47,8 @@ def r_rewards():
     o = []
     for r in D['rewards']:
         s = f'<span class="tag" style="margin-right:6px">{E(r["src"])}</span>' + ' · '.join(E(x) for x in r['items']) + f'<br><span style="color:var(--mute)">{E(r["how"])}</span>'
-        o.append(chk(r['id'], r['name'], s, f'<span class="tag g">{E(r["tag"])}</span>'))
+        im = f'<img class="rw-img" src="{OFF}{r["img"]}" alt="" loading="lazy" onerror="this.remove()">' if r.get('img') else ''
+        o.append(chk(r['id'], r['name'], s, f'{im}<span class="tag {"j" if r["tag"]=="달성" else "g"}">{E(r["tag"])}</span>'))
     return '\n'.join(o)
 
 def r_coupons():
@@ -61,13 +62,18 @@ WP = {'sword': '<path d="M32 4l4 6v30h-8V10z"/><path d="M20 40h24v4H20z"/><path 
       'claw': '<path d="M18 30c0-8 4-20 6-24 1 8 1 16 2 24z"/><path d="M28 30c0-10 3-22 5-26 1 9 1 18 2 26z"/><path d="M38 30c0-8 3-18 6-22 0 8 0 15 0 22z"/><rect x="16" y="30" width="30" height="14" rx="4"/><path d="M20 44h22l-3 14H23z"/>'}
 def wpn(k, sz=''): return f'<svg class="wpn" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"{sz}>{WP[k]}</svg>'
 
-def r_classcards():
-    return '\n'.join(f'<a class="cl" data-k="{c["k"]}" href="#{c["k"]}"><span class="glyph">{c["h"]}</span>{wpn(c["k"])}<h3>{E(c["n"])}</h3><div class="mg">{E(c["mg"])}</div><p>{E(c["one"])}</p></a>' for c in D['classes'])
+OFF = D.get('off', '')
+def r_classcards(link_prefix=''):
+    return '\n'.join(f'<a class="cl" data-k="{c["k"]}" href="/classes/#{c["k"]}"><span class="glyph">{c["h"]}</span><img class="cl-img" src="{OFF}{c["img"]}" alt="천상비M2 {E(c["n"])} 캐릭터" loading="lazy" onerror="this.remove()"><span class="cl-txt"><h3>{E(c["n"])}</h3><span class="mg">{E(c["mg"])}</span><p>{E(c["one"])}</p></span></a>' for c in D['classes'])
+def r_rtg():
+    return '\n'.join(f'<div class="rt"><span class="rt-h serif">{r["h"]}</span><b class="serif">{E(r["n"])}</b><p><span class="mute">오를 때</span> {E(r["up"])}</p><p><span class="mute">효과</span> {E(r["eff"])}</p></div>' for r in D['rtg'])
+def r_gallery():
+    return '\n'.join(f'<figure><img src="{OFF}{g["f"]}" alt="천상비M2 {E(g["c"])}" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>{E(g["c"])}</figcaption></figure>' for g in D['gallery'])
 
 def r_classdetail():
     o = []
     for c in D['classes']:
-        o.append(f'<article class="card" id="{c["k"]}"><div class="row" style="gap:16px;margin-bottom:8px"><span class="ic r" style="width:52px;height:52px;font-size:24px">{c["h"]}</span><div><h2 style="margin:0">{E(c["n"])} <small class="mute serif" style="font-size:16px">· {E(c["one"])}</small></h2><div style="color:var(--red);font-weight:800;font-size:14px">대표 무공 · {E(c["mg"])}</div></div></div>'
+        o.append(f'<article class="card cd-class" id="{c["k"]}"><img class="cdc-img" src="{OFF}{c["img"]}" alt="" loading="lazy" onerror="this.remove()"><div class="row" style="gap:16px;margin-bottom:8px"><span class="ic" style="width:52px;height:52px;font-size:24px">{c["h"]}</span><div><h2 style="margin:0">{E(c["n"])} <small class="mute serif" style="font-size:16px">· {E(c["one"])}</small></h2><div style="color:var(--red);font-weight:800;font-size:14px">대표 무공 · {E(c["mg"])}</div></div></div>'
                  f'<p>{E(c["d"])}</p><div class="row">' + ''.join(f'<span class="tag">{E(x)}</span>' for x in c['fit']) + '</div>'
                  f'<p class="note">스킬 목록 · 추천 장비 · 성장 순서는 출시 후 확인되는 대로 이 카드에 추가합니다.</p></article>')
     return '\n'.join(o)
@@ -79,7 +85,7 @@ def r_systems():
 def r_timeline():
     return '\n'.join(f'<li data-d="{t["d"]}"><time datetime="{t["d"]}">{int(t["d"][5:7])}월 {int(t["d"][8:])}일</time><b>{E(t["t"])}</b><p>{E(t["p"])}</p></li>' for t in D['timeline'])
 
-R = {'START': r_start, 'REWARDS': r_rewards, 'COUPONS': r_coupons, 'CLASSCARDS': r_classcards, 'CLASSDETAIL': r_classdetail, 'SYSTEMS': r_systems, 'TIMELINE': r_timeline}
+R = {'RTG': r_rtg, 'GALLERY': r_gallery, 'START': r_start, 'REWARDS': r_rewards, 'COUPONS': r_coupons, 'CLASSCARDS': r_classcards, 'CLASSDETAIL': r_classdetail, 'SYSTEMS': r_systems, 'TIMELINE': r_timeline}
 
 # ── 자산 ──
 if os.path.exists(OUT):
@@ -129,8 +135,11 @@ def ld(m):
         d.append({"@context": "https://schema.org", "@type": "Event", "name": "천상비M2 정식 출시", "startDate": D['t']['launch'], "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://cheonsangbim2.sesisoft.com/"}, "organizer": {"@type": "Organization", "name": "세시소프트", "url": "https://cheonsangbim2.sesisoft.com/"}})
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
+BANNER = {'start':'screenshot_landscape_02.jpg','rewards':'screenshot_landscape_03.jpg','pc':'screenshot_city_01.jpg','now':'screenshot_training_02.jpg','classes':'screenshot_landscape_01.jpg','classes/test':'screenshot_training_01.jpg','systems':'screenshot_highland_01.jpg','schedule':'screenshot_city_01.jpg','homework':'screenshot_training_02.jpg','enhance':'screenshot_training_01.jpg','summon':'screenshot_landscape_03.jpg','daily':'screenshot_highland_01.jpg','vote':'screenshot_landscape_02.jpg','faq':'screenshot_city_01.jpg','backup':'screenshot_highland_01.jpg','about':'screenshot_landscape_01.jpg','contact':'screenshot_landscape_03.jpg'}
 def page_html(m):
     body = m['body']
+    if m['path'] in BANNER:
+        body = body.replace('<div class="ph">', f'<div class="ph banner" style="--b:url({OFF}{BANNER[m["path"]]})">', 1)
     for k, fn in R.items():
         body = body.replace('{{' + k + '}}', fn())
     url = BASE + m['u']
