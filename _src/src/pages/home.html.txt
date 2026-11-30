@@ -1,7 +1,6 @@
 {"title":"천상비M2 강호노트 | 출시일·사전예약 보상·직업 추천·숙제 체크","desc":"천상비M2 비공식 팬 사이트. 12월 8일 오후 3시 정식 출시 카운트다운, 사전예약·사전 생성 보상 수령 체크, 검·도·창·조 직업 추천, 성장 시스템 정리, 여러 캐릭터 숙제표와 매일 퀴즈까지.","h":"홈"}
 <section class="hero hx">
   <div class="hx-bg" aria-hidden="true"></div>
-  <div class="hx-ink" aria-hidden="true"></div>
   <p class="hx-v serif" aria-hidden="true">그 무엇과도<br>비할 수 없을 것이다</p>
   <div class="wrap">
     <div class="kick">천상비M2 · 정통 무협 MMORTG</div>

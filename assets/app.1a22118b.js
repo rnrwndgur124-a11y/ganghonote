@@ -64,7 +64,7 @@ function badge(){var n=(D.rewards||[]).filter(function(r){return !isDone(r.id)})
 (function(){var cd=$('#cd');if(!cd)return;var L=new Date(D.t.launch).getTime(),PC=new Date(D.t.precreate).getTime();var b=$$('b',cd),tag=$('#cdTag'),wh=$('#cdWhen');
  function tick(){var t=now(),to,label;if(t<PC){to=PC;label='캐릭터 사전 생성까지';wh.textContent=fmtKst(D.t.precreate)}else if(t<L){to=L;label='정식 출시까지';wh.textContent=fmtKst(D.t.launch)}else{tag.textContent='정식 서비스 중';wh.textContent='12월 8일 오후 3시 출시';b.forEach(function(x){x.textContent='0'});cd.style.opacity=.5;return}
   tag.textContent=label;var s=Math.max(0,Math.floor((to-t)/1e3));var v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];b.forEach(function(x,i){var n=i?('0'+v[i]).slice(-2):String(v[i]);if(x.textContent!==n)x.textContent=n})}
- tick();setInterval(tick,1000);var pd=$('#preDday');if(pd&&now()<new Date(D.t.preregEnd).getTime())pd.innerHTML='12.02 <span class="tag r" style="vertical-align:3px">'+dday(D.t.preregEnd)+'</span>';
+ tick();setInterval(tick,1000);var pd=$('#preDday');if(pd&&now()<new Date(D.t.preregEnd).getTime())pd.innerHTML=kst(new Date(D.t.preregEnd).getTime()).slice(5).replace('-','.')+' <span class="tag r" style="vertical-align:3px">'+dday(D.t.preregEnd)+'</span>';
 })();
 
 /* ── 꽃잎 ── */

@@ -370,3 +370,12 @@ footer a:hover{text-decoration:underline}
 .rw-img{width:54px;height:110px;object-fit:cover;object-position:center 38%;border-radius:4px;flex:none;border:1px solid #2a2822}
 @media (max-width:600px){.rw-img{display:none}}
 .chk.done{background:#5fb59a0d}
+.inkband::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 78%,transparent)}
+.hx-bg{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.hx::after{background:linear-gradient(90deg,#0a0a0cf0 0%,#0a0a0cb8 34%,#0a0a0c33 62%,#0a0a0c55 100%),linear-gradient(180deg,#0a0a0c99 0%,transparent 22%)}
+@media (max-width:860px){
+ .hx-v{writing-mode:horizontal-tb;top:auto;right:auto;left:max(4vw,16px);position:relative;display:block;order:-1;font-size:14px;letter-spacing:.18em;line-height:1.5;border:0;border-left:2px solid var(--gold);padding:0 0 0 10px;margin:0 0 18px;opacity:.95}
+ .hx-v br{display:none}
+ .hx{flex-direction:column;justify-content:flex-end;align-items:stretch}
+ .hx::after{background:linear-gradient(180deg,#0a0a0c66 0%,#0a0a0cd9 50%,#0a0a0cf2 100%)}
+}
