@@ -41,6 +41,12 @@
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
+    <div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">강호노트 업데이트</h3><a class="small" href="/schedule/">일정 · 소식 →</a></div><ul class="dots" id="chg" style="margin:0"></ul></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
     <div class="sh"><div><span class="k">NOW</span><h2>지금 할 일</h2></div><a href="/now/">전체 보기 →</a></div>
     <div id="nowMini"></div>
   </div>

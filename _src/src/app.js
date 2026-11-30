@@ -115,9 +115,12 @@ function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.cr
  $$('.hwAdd').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=$('input',f),v=i.value.trim();if(!v)return;if(S.items[f.dataset.k].indexOf(v)<0)S.items[f.dataset.k].push(v);i.value='';draw()})});
  var hs=$('#hwHour');for(var h=0;h<24;h++)hs.insertAdjacentHTML('beforeend','<option value="'+h+'">'+(h<12?'오전 ':'오후 ')+((h%12)||12)+'시</option>');hs.value=S.hour;hs.onchange=function(){S.hour=+hs.value;draw()};
  var ds=$('#hwDay');'일월화수목금토'.split('').forEach(function(w,j){ds.insertAdjacentHTML('beforeend','<option value="'+j+'">'+w+'요일</option>')});ds.value=S.wday;ds.onchange=function(){S.wday=+ds.value;draw()};
- $('#hwAddC').onclick=function(){var n=prompt('캐릭터 이름','부캐'+S.chars.length);if(!n)return;S.chars.push({id:'c'+now(),n:n.slice(0,12)});S.cur=S.chars.length-1;draw()};
- $('#hwRen').onclick=function(){var n=prompt('새 이름',cur().n);if(!n)return;cur().n=n.slice(0,12);draw()};
- $('#hwDel').onclick=function(){if(S.chars.length<2){toast('캐릭터는 하나 이상 있어야 해요');return}if(!confirm('「'+cur().n+'」 숙제 기록을 지울까요?'))return;delete S.done[cur().id];S.chars.splice(S.cur,1);S.cur=0;draw()};
+ var nm=$('#hwName');function nameBox(mode){nm.dataset.mode=mode;nm.style.display='flex';var x=$('input',nm);x.value=mode==='ren'?cur().n:'부캐'+S.chars.length;x.focus();x.select()}
+ $('#hwAddC').onclick=function(){nameBox('add')};
+ nm.addEventListener('submit',function(e){e.preventDefault();var v=$('input',nm).value.trim().slice(0,12);if(!v)return;if(nm.dataset.mode==='ren'){cur().n=v;toast('이름을 바꿨어요')}else{S.chars.push({id:'c'+now(),n:v});S.cur=S.chars.length-1;prevFull=null;toast('「'+v+'」 추가')}nm.style.display='none';draw()});
+ $('#hwNameX').onclick=function(){nm.style.display='none'};
+ $('#hwRen').onclick=function(){nameBox('ren')};
+ var delArm=0;$('#hwDel').onclick=function(){var b=this;if(S.chars.length<2){toast('캐릭터는 하나 이상 있어야 해요');return}if(now()-delArm>3000){delArm=now();b.textContent='한 번 더 누르면 삭제';b.style.color='#ff8a75';setTimeout(function(){b.textContent='삭제';b.style.color=''},3000);return}delArm=0;b.textContent='삭제';b.style.color='';var n=cur().n;delete S.done[cur().id];S.chars.splice(S.cur,1);S.cur=0;prevFull=null;draw();toast('「'+n+'」 삭제했어요')};
  draw();
 })();
 function hwToday(){var S=ls('hw');if(!S||!S.chars)return null;var d=Math.floor((now()+9*36e5-S.hour*36e5)/864e5);var c=S.chars[S.cur]||S.chars[0],x=(S.done||{})[c.id]||{},m=x.d===d?x.dl||{}:{};return {n:S.items.daily.filter(function(t){return m[t]}).length,t:S.items.daily.length,c:c.n,cn:S.chars.length}}
@@ -196,7 +199,7 @@ function drawProg(){var B=$('#prog');if(!B)return;var a=prog('start'),r=prog('re
  $('#bkIn').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){try{load(JSON.parse(t))}catch(_){toast('강호노트 백업 파일이 아니에요')}})};
  $('#bkCopy').onclick=function(){copy($('#bkTxt').value);ls('bk',now());ach();toast('복사했어요')};
  $('#bkPaste').onclick=function(){try{load(JSON.parse($('#bkTxt').value))}catch(_){toast('내용이 올바르지 않아요')}};
- $('#bkClear').onclick=function(){if(!confirm('이 기기의 강호노트 기록을 모두 지울까요? 되돌릴 수 없어요.'))return;Object.keys(dump().d).forEach(function(k){localStorage.removeItem(k)});toast('지웠어요');setTimeout(function(){location.reload()},700)};sum()})();
+ var clrArm=0;$('#bkClear').onclick=function(){var b=this;if(now()-clrArm>4000){clrArm=now();b.textContent='한 번 더 누르면 모두 지워요 (되돌릴 수 없음)';b.style.color='#ff8a75';setTimeout(function(){b.textContent='모든 기록 지우기';b.style.color=''},4000);return}clrArm=0;Object.keys(dump().d).forEach(function(k){localStorage.removeItem(k)});toast('지웠어요');setTimeout(function(){location.reload()},700)};sum()})();
 
 /* ── 문의 메일 ── */
 (function(){var m=$('#mailTo');if(!m)return;var a=['rnrwndgur124','naver.com'].join('@');m.href='mailto:'+a+'?subject='+encodeURIComponent('[강호노트] ');m.textContent=a})();
@@ -276,6 +279,10 @@ function drawProg(){var B=$('#prog');if(!B)return;var a=prog('start'),r=prog('re
  document.addEventListener('click',function(e){if(e.target.closest('#smMine .chk'))setTimeout(mine,0)});$('#smMineN').onclick=function(){var t=+this.dataset.n;if(t){$('#smN').value=t;calc()}};
  mine();calc();
 })();
+
+/* ── 첫 화면 업데이트 기록 (최근 3일) ── */
+(function(){var B=$('#chg');if(!B)return;var lim=kst(now()-2*864e5),L=(D.chg||[]).filter(function(c){return c.d>=lim}).slice(0,8);if(!L.length){B.closest('section').style.display='none';return}
+ B.innerHTML=L.map(function(c){return '<li><span class="tag '+(c.d===kst()?'r':'')+'">'+(c.d===kst()?'오늘':c.d.slice(5).replace('-','/'))+'</span> '+(c.l?'<a href="'+esc(c.l)+'">'+esc(c.t)+'</a>':esc(c.t))+'</li>'}).join('')})();
 
 /* ── 시작 ── */
 $$('[data-list]').forEach(hydrateList);refresh();ach();

@@ -34,6 +34,7 @@ def banned():
             t = open(f, encoding='utf-8', errors='ignore').read().lower()
             for x in BAN:
                 if x.lower() in t: fails.append(f'금지어 「{x}」: {f}')
+            if f.endswith('.js') and re.search(r'(?<![\w.])(alert|prompt|confirm)\(', t): fails.append(f'팝업창(alert/prompt/confirm) 사용: {f}')
 
 async def main():
     banned()
@@ -66,6 +67,8 @@ async def main():
             if not await pg.evaluate("document.querySelector('.chk[data-id=\"s_cls\"]').classList.contains('done')"): fails.append(f'[{w}] 체크 기록이 페이지 이동 후 사라짐')
             await pg.goto(U + '/homework/'); await pg.click('.chk.hw >> nth=0'); await pg.goto(U + '/'); await pg.goto(U + '/homework/')
             if not await pg.evaluate("document.querySelector('.chk.hw').classList.contains('done')"): fails.append(f'[{w}] 숙제 기록이 사라짐')
+            await pg.click('#hwAddC'); await pg.fill('#hwName input', '부캐테스트'); await pg.click('#hwName button.btn:not(.ghost)')
+            if '부캐테스트' not in await pg.evaluate("document.querySelector('#hwChars').innerText"): fails.append(f'[{w}] 숙제 캐릭터 추가 안 됨')
             await pg.goto(U + '/daily/')
             for i in range(5):
                 await pg.click('.qopt >> nth=0'); await pg.click('#qn')
