@@ -14,7 +14,7 @@ TODAY = datetime.date.today().isoformat()
 E = html.escape
 
 D = json.load(open(os.path.join(SRC, 'data.json'), encoding='utf-8'))
-MENU = [('준비', ['start', 'rewards', 'now']), ('공략', ['classes', 'classes/test', 'systems', 'faq']),
+MENU = [('준비', ['start', 'rewards', 'pc', 'now']), ('공략', ['classes', 'classes/test', 'systems', 'faq']),
         ('도구', ['homework', 'enhance', 'summon', 'daily', 'vote', 'backup']), ('소식', ['schedule', 'about', 'contact'])]
 
 # ── 페이지 읽기 ──
@@ -204,7 +204,7 @@ nf = dict(pages['about']); nf.update(k='404', title='페이지를 찾을 수 없
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page_html(nf).replace(f'<link rel="canonical" href="{BASE}/404/">', '<meta name="robots" content="noindex">'))
 
 # 사이트맵 · robots · 매니페스트 · 서비스워커 · 파비콘 · ads.txt
-pr = {'': '1.0', 'enhance': '0.9', 'summon': '0.8', 'rewards': '0.9', 'start': '0.9', 'classes': '0.9', 'classes/test': '0.8', 'systems': '0.8', 'schedule': '0.8', 'faq': '0.8', 'homework': '0.8', 'daily': '0.7', 'now': '0.7', 'vote': '0.6'}
+pr = {'': '1.0', 'enhance': '0.9', 'pc': '0.9', 'summon': '0.8', 'rewards': '0.9', 'start': '0.9', 'classes': '0.9', 'classes/test': '0.8', 'systems': '0.8', 'schedule': '0.8', 'faq': '0.8', 'homework': '0.8', 'daily': '0.7', 'now': '0.7', 'vote': '0.6'}
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'<url><loc>{BASE}{m["u"]}</loc><lastmod>{TODAY}</lastmod><priority>{pr.get(m["path"], "0.4")}</priority></url>\n' for m in pages.values()) + '</urlset>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /__stat/\nSitemap: {BASE}/sitemap.xml\n')

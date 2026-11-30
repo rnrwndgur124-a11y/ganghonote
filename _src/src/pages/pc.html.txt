@@ -1,0 +1,36 @@
+{"title":"천상비M2 PC 버전 — 공식 PC 클라이언트 다운로드 · 설치 · 사양 안내","desc":"천상비M2는 공식 PC 버전을 지원합니다. 12월 7일 오전 11시 사전 생성부터 공식 홈페이지에서 PC 버전을 내려받아 바로 시작할 수 있어요. 설치 순서, 폰과 같이 하는 법, PC 사양을 공지되는 대로 정리합니다.","h":"PC 버전","g":"준비","sub":"공식 PC 클라이언트 설치 · 사양","ic":"機"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 준비</div>
+  <h1>천상비M2 PC 버전</h1>
+  <p class="lead">천상비M2는 <b>공식 PC 버전</b>이 있습니다. 앱플레이어 없이 공식 홈페이지에서 PC 클라이언트를 내려받으면 됩니다.</p>
+  <span class="upd">2026년 11월 27일 출시 발표 기준 · 설치 파일이 열리면 화면 순서대로 추가</span>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div>
+   <div class="card"><h2>지금까지 확인된 것</h2>
+    <table class="t"><tr><th>PC 지원</th><td><b style="color:var(--jade)">공식 지원</b> — 공식 홈페이지에서 PC 버전 다운로드</td></tr><tr><th>모바일</th><td>구글 플레이 · 원스토어 · 갤럭시스토어 (앱스토어는 확인 중)</td></tr><tr><th>언제부터</th><td>캐릭터 사전 생성이 시작되는 <b>12월 7일(월) 오전 11시</b>부터 PC로 접속해 캐릭터를 미리 만들 수 있습니다.</td></tr><tr><th>정식 출시</th><td>12월 8일(화) 오후 3시</td></tr><tr><th>다운로드</th><td><a href="https://cheonsangbim2.sesisoft.com/" target="_blank" rel="noopener">천상비M2 공식 홈페이지 ↗</a></td></tr></table>
+   </div>
+   <div class="card"><h2>설치 순서 (예정)</h2>
+    <ol style="padding-left:1.2em;margin:0"><li>천상비M2 공식 홈페이지에 접속합니다.</li><li>PC 버전 다운로드 버튼으로 설치 파일을 받습니다.</li><li>설치 후 실행해 로그인하고, 캐릭터를 만듭니다.</li><li>정파 · 사파를 고르고 방파를 만들거나 가입합니다 (사전 생성 보상: 환영술 소환권, 방파 보상: 팔괘 소환권).</li></ol>
+    <p class="note">버튼 위치 · 로그인 방식 · 런처 여부는 설치 파일이 공개되는 대로 실제 화면 순서로 바꿔 적습니다. 다운로드는 반드시 공식 홈페이지에서만 받으세요. 다른 곳에서 받은 설치 파일은 계정 도용 위험이 있습니다.</p>
+   </div>
+   <div class="card"><h2>PC와 폰, 같이 할 수 있나</h2>
+    <p>공식 PC 버전을 내는 모바일 MMORPG는 보통 <b>같은 계정으로 로그인하면</b> 폰에서 하던 캐릭터를 PC에서 이어서 합니다. 이때 폰과 PC에서 <b>다른 계정</b>(예: 다른 구글 계정)으로 들어가면 캐릭터가 안 보이니, 사전 생성 때 어떤 계정으로 만들었는지 기억해 두세요.</p>
+    <p class="note">천상비M2의 정확한 연동 방식 · 로그인 수단은 아직 공지 전입니다. 공지되면 이 문단을 확정 내용으로 바꿉니다.</p>
+   </div>
+  </div>
+  <div>
+   <div class="card"><h3>PC 버전 체크</h3>
+    <div data-list="pc">
+     <button type="button" class="chk" data-id="pc_acct" aria-pressed="false"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><b>쓸 계정 정하기</b><small>폰과 PC에서 같은 계정으로</small></span></button>
+     <button type="button" class="chk" data-id="pc_space" aria-pressed="false"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><b>저장 공간 비워 두기</b><small>3D 게임이라 넉넉하게</small></span></button>
+     <button type="button" class="chk" data-id="pc_dl" aria-pressed="false"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><b>공식 홈페이지에서 설치</b><small>12월 7일 오전 11시 전에 받아 두면 대기 줄이 짧습니다</small></span></button>
+     <button type="button" class="chk" data-id="pc_make" aria-pressed="false"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tx"><b>PC로 캐릭터 사전 생성</b><small>12월 7일 11시부터</small></span></button>
+    </div>
+   </div>
+   <div class="card"><h3>PC 사양</h3><p class="small">최소 · 권장 사양은 아직 공개되지 않았습니다. 공개되면 CPU · 메모리 · 그래픽 · 용량을 표로 정리합니다.</p></div>
+   <div class="card"><h3>같이 보기</h3><ul class="dots"><li><a href="/start/">출시 준비 체크리스트</a></li><li><a href="/rewards/">사전 생성 · 방파 보상 체크</a></li><li><a href="/faq/">자주 묻는 질문</a></li></ul></div>
+  </div>
+ </div>
+ <p class="src">출처: 세시소프트 출시 발표 보도자료(2026.11.27), 천상비M2 공식 홈페이지</p>
+</div>
