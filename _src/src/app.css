@@ -379,3 +379,8 @@ footer a:hover{text-decoration:underline}
  .hx{flex-direction:column;justify-content:flex-end;align-items:stretch}
  .hx::after{background:linear-gradient(180deg,#0a0a0c66 0%,#0a0a0cd9 50%,#0a0a0cf2 100%)}
 }
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tiers figure{margin:0;text-align:center}
+.tiers img{width:100%;aspect-ratio:213/523;object-fit:cover;border-radius:4px;border:1px solid #2a2822;background:#111}
+.tiers figcaption{font:700 13px "Noto Serif KR",serif;margin-top:6px;color:var(--gold)}
+@media (max-width:600px){.tiers{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.tiers figure{scroll-snap-align:start}}
