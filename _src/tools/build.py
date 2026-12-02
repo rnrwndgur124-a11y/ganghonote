@@ -47,7 +47,7 @@ def r_rewards():
     o = []
     for r in D['rewards']:
         s = f'<span class="tag" style="margin-right:6px">{E(r["src"])}</span>' + ' · '.join(E(x) for x in r['items']) + f'<br><span style="color:var(--mute)">{E(r["how"])}</span>'
-        im = f'<img class="rw-img" src="{OFF}{r["img"]}" alt="" loading="lazy" onerror="this.remove()">' if r.get('img') else ''
+        im = f'<img class="rw-img" src="{OFF}{r["img"]}" alt="" loading="lazy" onerror="if(!this.dataset.f&&this.src.indexOf(\'_hit\')>0){{this.dataset.f=1;this.src=this.src.replace(\'_hit\',\'\')}}else{{this.remove()}}">' if r.get('img') else ''
         o.append(chk(r['id'], r['name'], s, f'{im}<span class="tag {"j" if r["tag"]=="달성" else "g"}">{E(r["tag"])}</span>'))
     return '\n'.join(o)
 
