@@ -60,7 +60,7 @@ img{max-width:100%}
 .tabbar{display:none}
 @media (max-width:860px){
  .menu{display:none}#burger{display:grid}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0d0d10f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff12;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0d0d10f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff12;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:700;position:relative}
  .tabbar a svg{width:23px;height:23px}
  .tabbar a.on{color:var(--ink)}
@@ -391,3 +391,46 @@ footer a:hover{text-decoration:underline}
 .calb{display:flex;gap:8px;flex-shrink:0}.calb .btn{min-height:44px}
 .calall{width:100%;min-height:52px}
 @media(max-width:520px){.calr{flex-direction:column;align-items:stretch}.calb .btn{flex:1}}
+
+/* 강호 광장 */
+.tk-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 12px}
+.tk-write{min-height:52px;font-size:17px;padding:0 24px}
+.tk-cats{margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tk-cats::-webkit-scrollbar{display:none}
+.tk-cats button{flex:none}
+.tk-form{display:grid;gap:12px;margin-bottom:18px}
+.tk-form[hidden]{display:none}
+.tk-form h3{margin:0}
+.tk-l{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--ink2)}
+.tk-l input,.tk-l textarea,.tk-cw input,.tk-cw textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px}
+.tk-fr{justify-content:space-between}
+.tk-list{display:grid;gap:10px}
+.tk-card{scroll-margin-top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tk-card.on{border-color:var(--gold2)}
+.tk-fold{padding:12px 16px}
+.tk-head{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:16px 16px 14px;cursor:pointer}
+.tk-head:hover{background:#ffffff05}
+.tk-tag{justify-self:start;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#ffffff0d;color:var(--ink2);border:1px solid var(--line2)}
+.tk-tag.t-qa{color:#8fc8ff;border-color:#8fc8ff55}.tk-tag.t-tip{color:var(--jade);border-color:#5fb59a66}.tk-tag.t-guild{color:var(--gold);border-color:#d6b26e66}.tk-tag.t-party{color:#ff9d8a;border-color:#ff9d8a55}.tk-tag.t-info{color:#c9a8ff;border-color:#c9a8ff55}
+.tk-t{font-size:17.5px;line-height:1.4;color:var(--ink);word-break:break-all}
+.tk-pv{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.tk-meta{font-size:13px;color:var(--mute)}
+.tk-meta em{font-style:normal;color:var(--gold);font-weight:800}
+.tk-body{padding:0 16px 14px;font-size:16px;line-height:1.75;color:var(--ink);word-break:break-all;white-space:normal}
+.tk-acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
+.tk-acts .btn{min-height:44px}
+.tk-cm{border-top:1px solid var(--line);background:#0000001f;padding:12px 16px 16px}
+.tk-c{padding:10px 0;border-bottom:1px solid #ffffff0a}
+.tk-c p{margin:4px 0 0;font-size:15px;line-height:1.6;word-break:break-all}
+.tk-x{font:inherit;font-size:12px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:4px}
+.tk-cw{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:12px}
+.tk-cw textarea{grid-column:1/-1}
+.tk-cw .btn{grid-column:1/-1;min-height:46px}
+.tk-empty{text-align:center;padding:28px 16px}
+.tk-more{width:100%;margin-top:12px;min-height:50px}
+#talkMini{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#talkMini li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#talkMini a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#talkMini .tk-tag{display:inline;font-size:11px;padding:2px 7px;margin-right:4px}
+#talkMini small{flex:none}
+@media (max-width:560px){.tk-write{flex:1}.tk-cw{grid-template-columns:1fr}}

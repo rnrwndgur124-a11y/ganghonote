@@ -15,7 +15,7 @@ E = html.escape
 
 D = json.load(open(os.path.join(SRC, 'data.json'), encoding='utf-8'))
 MENU = [('준비', ['start', 'rewards', 'pc', 'now']), ('공략', ['classes', 'classes/test', 'systems', 'faq']),
-        ('도구', ['homework', 'enhance', 'summon', 'daily', 'vote', 'backup']), ('소식', ['schedule', 'about', 'contact'])]
+        ('도구', ['homework', 'enhance', 'summon', 'daily', 'vote', 'backup']), ('소식', ['talk', 'schedule', 'about', 'contact'])]
 
 # ── 페이지 읽기 ──
 pages = {}
@@ -118,6 +118,7 @@ I_HOME = SV('<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>
 I_NOW = SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
 I_HW = SV('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')
 I_RW = SV('<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zm0 0s2-5 4.5-4S15 8 12 8z"/>')
+I_TALK = SV('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')
 I_MENU = SV('<path d="M4 6h16M4 12h16M4 18h16"/>')
 I_SEARCH = SV('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')
 
@@ -135,7 +136,7 @@ def ld(m):
         d.append({"@context": "https://schema.org", "@type": "Event", "name": "천상비M2 정식 출시", "startDate": D['t']['launch'], "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://cheonsangbim2.sesisoft.com/"}, "organizer": {"@type": "Organization", "name": "세시소프트", "url": "https://cheonsangbim2.sesisoft.com/"}})
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
-BANNER = {'start':'screenshot_landscape_02.jpg','rewards':'screenshot_landscape_03.jpg','pc':'screenshot_city_01.jpg','now':'screenshot_training_02.jpg','classes':'screenshot_landscape_01.jpg','classes/test':'screenshot_training_01.jpg','systems':'screenshot_highland_01.jpg','schedule':'screenshot_city_01.jpg','homework':'screenshot_training_02.jpg','enhance':'screenshot_training_01.jpg','summon':'screenshot_landscape_03.jpg','daily':'screenshot_highland_01.jpg','vote':'screenshot_landscape_02.jpg','faq':'screenshot_city_01.jpg','backup':'screenshot_highland_01.jpg','about':'screenshot_landscape_01.jpg','contact':'screenshot_landscape_03.jpg'}
+BANNER = {'start':'screenshot_landscape_02.jpg','rewards':'screenshot_landscape_03.jpg','pc':'screenshot_city_01.jpg','now':'screenshot_training_02.jpg','classes':'screenshot_landscape_01.jpg','classes/test':'screenshot_training_01.jpg','systems':'screenshot_highland_01.jpg','schedule':'screenshot_city_01.jpg','homework':'screenshot_training_02.jpg','enhance':'screenshot_training_01.jpg','summon':'screenshot_landscape_03.jpg','daily':'screenshot_highland_01.jpg','vote':'screenshot_landscape_02.jpg','faq':'screenshot_city_01.jpg','backup':'screenshot_highland_01.jpg','about':'screenshot_landscape_01.jpg','contact':'screenshot_landscape_03.jpg','talk':'screenshot_city_01.jpg'}
 def page_html(m):
     body = m['body']
     if m['path'] in BANNER:
@@ -196,6 +197,7 @@ def page_html(m):
  <a href="/now/">{I_NOW}<span>할 일</span></a>
  <a href="/homework/">{I_HW}<span>숙제</span></a>
  <a href="/rewards/">{I_RW}<span>보상</span><i data-badge="rw" style="display:none"></i></a>
+ <a href="/talk/">{I_TALK}<span>광장</span></a>
  <a href="#" onclick="document.getElementById('burger').click();return false">{I_MENU}<span>메뉴</span></a>
 </nav>
 <script src="{JS}" defer></script>

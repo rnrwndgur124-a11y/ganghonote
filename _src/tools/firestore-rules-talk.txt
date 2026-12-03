@@ -1,0 +1,39 @@
+    // ── 강호노트 강호 광장 (ghb: 글 · ghb/{p}/c: 댓글 · ghx: 운영자 가리기 표시) ──
+    // Firebase 콘솔 → Firestore → 규칙 → 기존 규칙의 `match /databases/{database}/documents {` 블록 안쪽 맨 아래(닫는 } 바로 위)에 붙여 넣고 게시
+    function ghStr(v, a, b) { return v is string && v.size() >= a && v.size() <= b; }
+    function ghOnly(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks); }
+    function ghOwner(k) { return k is string && hashing.sha256('tn:' + k).toHexString().lower() == 'f4c7e457288081b49b546c3494dd03f9d876743bb83ac57dd3ad7e9b90a143c0'; }
+    function ghSelf(h) { return request.resource.data.z is string && hashing.sha256(request.resource.data.z).toHexString().lower() == h; }
+    match /ghb/{p} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['c','t','b','n','ts','h','up','cm','rp','x'])
+        && request.resource.data.keys().hasAll(['c','t','b','n','ts','h','up','cm','rp','x'])
+        && request.resource.data.c in ['free','qa','tip','guild','party','info']
+        && ghStr(request.resource.data.t, 2, 60) && ghStr(request.resource.data.b, 2, 2000)
+        && ghStr(request.resource.data.n, 1, 12) && ghStr(request.resource.data.h, 64, 64)
+        && request.resource.data.ts == request.time
+        && request.resource.data.up == 0 && request.resource.data.cm == 0
+        && request.resource.data.rp == 0 && request.resource.data.x == false;
+      allow update: if (ghOnly(['up']) && request.resource.data.up == resource.data.up + 1)
+        || (ghOnly(['rp']) && request.resource.data.rp == resource.data.rp + 1)
+        || (ghOnly(['cm']) && request.resource.data.cm == resource.data.cm + 1)
+        || (ghOnly(['x','z']) && request.resource.data.x == true && ghSelf(resource.data.h))
+        || (ghOnly(['x']) && request.resource.data.x == true && existsAfter(/databases/$(database)/documents/ghx/$(p)));
+      allow delete: if false;
+      match /c/{c} {
+        allow read: if true;
+        allow create: if request.resource.data.keys().hasOnly(['b','n','ts','h','x'])
+          && request.resource.data.keys().hasAll(['b','n','ts','h','x'])
+          && ghStr(request.resource.data.b, 1, 500) && ghStr(request.resource.data.n, 1, 12)
+          && ghStr(request.resource.data.h, 64, 64) && request.resource.data.ts == request.time
+          && request.resource.data.x == false
+          && exists(/databases/$(database)/documents/ghb/$(p));
+        allow update: if (ghOnly(['x','z']) && request.resource.data.x == true && ghSelf(resource.data.h))
+          || (ghOnly(['x']) && request.resource.data.x == true && existsAfter(/databases/$(database)/documents/ghx/$(p + '_' + c)));
+        allow delete: if false;
+      }
+    }
+    match /ghx/{id} {
+      allow read, delete: if false;
+      allow create, update: if request.resource.data.keys().hasOnly(['k']) && ghOwner(request.resource.data.k);
+    }

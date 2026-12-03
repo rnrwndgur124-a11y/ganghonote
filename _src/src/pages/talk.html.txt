@@ -1,0 +1,38 @@
+{"title":"천상비M2 커뮤니티 강호 광장 — 질문 · 공략 · 방파 모집 · 파티","desc":"천상비M2 유저끼리 글 쓰고 댓글 다는 곳. 로그인 없이 닉네임만으로 질문하고, 공략을 나누고, 방파원과 파티를 구하세요.","h":"강호 광장","g":"소식","sub":"글쓰기 · 댓글 · 방파 모집","ic":"言"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 커뮤니티</div>
+  <h1>강호 광장</h1>
+  <p class="lead">천상비M2 이야기를 나누는 곳입니다. 로그인 없이 닉네임만 정하면 바로 글을 쓸 수 있어요. 질문하고, 공략을 나누고, 방파원과 파티를 구해 보세요.</p>
+  <span class="upd" id="tkState">광장 여는 중…</span>
+ </div>
+
+ <div class="tk-bar">
+  <button type="button" class="btn tk-write" id="tkNew">✍ 글쓰기</button>
+  <div class="chips tk-sort" id="tkSort"><button type="button" data-s="new" class="on">최신</button><button type="button" data-s="hot">인기</button></div>
+ </div>
+ <div class="chips tk-cats" id="tkCats"></div>
+
+ <form class="card tk-form" id="tkForm" hidden autocomplete="off">
+  <h3>새 글 쓰기</h3>
+  <div class="chips" id="tkFCat"></div>
+  <label class="tk-l">닉네임<input type="text" id="tkNick" maxlength="12" placeholder="예: 화산검객"></label>
+  <label class="tk-l">제목<input type="text" id="tkTitle" maxlength="60" placeholder="무엇에 대한 글인가요?"></label>
+  <label class="tk-l">내용<textarea id="tkBody" maxlength="2000" rows="7" placeholder="방파 모집이면 서버 · 정파/사파 · 접속 시간대를 적어 주세요."></textarea></label>
+  <div class="row tk-fr"><small class="mute" id="tkCnt">0 / 2000</small><span class="row" style="gap:8px"><button type="button" class="btn ghost" id="tkCancel">취소</button><button type="submit" class="btn gold" id="tkSend">등록</button></span></div>
+  <p class="tiny mute" style="margin:8px 0 0">링크 · 전화번호 · 욕설은 등록되지 않습니다. 쓴 글은 이 기기에서만 지울 수 있어요.</p>
+ </form>
+
+ <div id="tkList" class="tk-list" aria-live="polite"></div>
+ <button type="button" class="btn ghost tk-more" id="tkMore" hidden>더 보기</button>
+
+ <div class="card" style="margin-top:26px">
+  <h3>광장 이용 규칙</h3>
+  <ul class="dots">
+   <li>욕설 · 비하 · 도배 글은 운영자가 가립니다. 신고가 5번 쌓인 글은 자동으로 접힙니다.</li>
+   <li>계정 · 아이템 현금 거래, 불법 프로그램, 남의 개인정보는 올리지 마세요.</li>
+   <li>쿠폰 코드는 공식 발표가 있을 때만 믿으세요. 확인된 쿠폰은 <a href="/rewards/">보상 · 쿠폰 체크</a>에 정리됩니다.</li>
+   <li>방파 모집 글에는 서버, 정파 · 사파, 접속 시간대를 적으면 사람이 더 빨리 모입니다.</li>
+  </ul>
+  <p class="tiny mute" style="margin:0">강호노트는 게임사와 관계없는 팬 사이트입니다. 게임 문의는 공식 고객센터로 해 주세요.</p>
+ </div>
+</div>
