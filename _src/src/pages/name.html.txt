@@ -1,0 +1,35 @@
+{"title":"천상비M2 닉네임 추천 · 무협 이름 짓기 — 사전 생성 전에 후보 미리 뽑기","desc":"천상비M2 캐릭터 사전 생성(12월 7일 오전 11시) 전에 무협 닉네임 후보를 뽑아 두세요. 정파 · 사파 · 별호 · 여협 · 두 글자, 글자 수와 넣고 싶은 글자까지 골라 한 번에 12개. 눌러서 복사, 별표로 후보 저장.","h":"무협 닉네임 짓기","g":"준비","sub":"사전 생성 전 이름 후보 뽑기","ic":"名","path":"name"}
+<div class="wrap">
+ <div class="ph"><div class="crumb"><a href="/">강호노트</a> · 준비</div>
+  <h1>무협 닉네임 짓기</h1>
+  <p class="lead">사전 생성 날엔 좋은 이름이 먼저 사라집니다. 후보를 서너 개 미리 골라 두면 이미 쓰는 이름이어도 바로 다음 걸 넣을 수 있어요.</p>
+  <span class="upd">사전 생성 12월 7일(월) 오전 11시</span>
+ </div>
+ <div class="card" style="margin-top:22px">
+  <h3>어떤 느낌으로?</h3>
+  <div class="chips" id="nmStyle" role="group" aria-label="이름 느낌">
+   <button type="button" class="on" data-s="jeong">정파 · 명문가</button><button type="button" data-s="sa">사파 · 마도</button><button type="button" data-s="ho">별호</button><button type="button" data-s="yeo">여협</button><button type="button" data-s="two">두 글자</button>
+  </div>
+  <div class="row nmo">
+   <label>최대 글자 수 <select id="nmLen"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+   <label>넣고 싶은 글자 <input type="text" id="nmHas" maxlength="2" placeholder="예: 월" autocomplete="off"></label>
+  </div>
+  <button type="button" class="btn gold" id="nmGo" style="width:100%;margin-top:14px">이름 12개 뽑기</button>
+ </div>
+ <div class="nmg" id="nmList" aria-live="polite"></div>
+ <p class="small mute" style="margin:8px 2px 0">이름을 누르면 복사, ☆를 누르면 아래 후보에 담깁니다.</p>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">내 후보 <span class="tag g" id="nmCnt">0</span></h3><button type="button" class="btn sm ghost" id="nmCopyAll">후보 전부 복사</button></div>
+  <ol class="nmf" id="nmFav"></ol>
+  <p class="small mute" id="nmEmpty">아직 없어요. 마음에 드는 이름에 ☆를 눌러 1순위부터 담아 두세요. 이 기기에 저장되고 백업에도 들어갑니다.</p>
+ </div>
+ <div class="card"><h3>사전 생성 날 이름 선점 순서</h3>
+  <ul class="dots">
+   <li><b>전날까지</b> — 게임을 미리 설치하고(PC는 <a href="/pc/">PC 버전 안내</a>), 후보를 1~4순위로 정해 둡니다.</li>
+   <li><b>12월 7일 오전 11시</b> — 접속 → 직업 고르기 → 이름 입력. 막히면 바로 다음 후보.</li>
+   <li><b>이름이 정해지면</b> — 정파 · 사파를 고르고 방파를 만들거나 들어갑니다. 사전 생성은 환영술 소환권, 방파는 팔괘 소환권 보상.</li>
+   <li><b>글자 수 · 쓸 수 있는 글자</b> — 공식 규칙이 아직 발표되지 않았습니다. 게임 안 안내를 따르세요. 확인되면 여기에 바로 적습니다.</li>
+  </ul>
+  <a href="/start/">출시 준비 체크리스트 →</a>
+ </div>
+</div>

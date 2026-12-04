@@ -14,7 +14,7 @@ TODAY = datetime.date.today().isoformat()
 E = html.escape
 
 D = json.load(open(os.path.join(SRC, 'data.json'), encoding='utf-8'))
-MENU = [('준비', ['start', 'rewards', 'pc', 'now']), ('공략', ['classes', 'classes/test', 'systems', 'faq']),
+MENU = [('준비', ['start', 'rewards', 'name', 'pc', 'now']), ('공략', ['classes', 'classes/test', 'systems', 'faq']),
         ('도구', ['homework', 'enhance', 'summon', 'daily', 'vote', 'backup']), ('소식', ['talk', 'schedule', 'about', 'contact'])]
 
 # ── 페이지 읽기 ──
@@ -136,7 +136,7 @@ def ld(m):
         d.append({"@context": "https://schema.org", "@type": "Event", "name": "천상비M2 정식 출시", "startDate": D['t']['launch'], "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "VirtualLocation", "url": "https://cheonsangbim2.sesisoft.com/"}, "organizer": {"@type": "Organization", "name": "세시소프트", "url": "https://cheonsangbim2.sesisoft.com/"}})
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
-BANNER = {'start':'screenshot_landscape_02.jpg','rewards':'screenshot_landscape_03.jpg','pc':'screenshot_city_01.jpg','now':'screenshot_training_02.jpg','classes':'screenshot_landscape_01.jpg','classes/test':'screenshot_training_01.jpg','systems':'screenshot_highland_01.jpg','schedule':'screenshot_city_01.jpg','homework':'screenshot_training_02.jpg','enhance':'screenshot_training_01.jpg','summon':'screenshot_landscape_03.jpg','daily':'screenshot_highland_01.jpg','vote':'screenshot_landscape_02.jpg','faq':'screenshot_city_01.jpg','backup':'screenshot_highland_01.jpg','about':'screenshot_landscape_01.jpg','contact':'screenshot_landscape_03.jpg','talk':'screenshot_city_01.jpg'}
+BANNER = {'start':'screenshot_landscape_02.jpg','name':'screenshot_highland_01.jpg','rewards':'screenshot_landscape_03.jpg','pc':'screenshot_city_01.jpg','now':'screenshot_training_02.jpg','classes':'screenshot_landscape_01.jpg','classes/test':'screenshot_training_01.jpg','systems':'screenshot_highland_01.jpg','schedule':'screenshot_city_01.jpg','homework':'screenshot_training_02.jpg','enhance':'screenshot_training_01.jpg','summon':'screenshot_landscape_03.jpg','daily':'screenshot_highland_01.jpg','vote':'screenshot_landscape_02.jpg','faq':'screenshot_city_01.jpg','backup':'screenshot_highland_01.jpg','about':'screenshot_landscape_01.jpg','contact':'screenshot_landscape_03.jpg','talk':'screenshot_city_01.jpg'}
 def page_html(m):
     body = m['body']
     if m['path'] in BANNER:

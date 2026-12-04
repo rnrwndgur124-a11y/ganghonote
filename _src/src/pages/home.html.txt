@@ -46,6 +46,7 @@
     <div class="sh"><div><span class="k">TOOLS</span><h2>매일 쓰는 도구</h2></div></div>
     <div class="grid">
       <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_city_01.jpg)" href="/talk/"><span class="ic r">言</span><div><h3>강호 광장</h3><p>로그인 없이 닉네임만으로 글 · 댓글. 질문하고, 공략 나누고, 방파원 · 파티 구하기.</p></div></a>
+      <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_highland_01.jpg)" href="/name/"><span class="ic j">名</span><div><h3>무협 닉네임 짓기</h3><p>사전 생성 전에 이름 후보 12개씩. 정파 · 사파 · 별호 · 여협, 눌러서 복사.</p></div></a>
       <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_training_02.jpg)" href="/homework/"><span class="ic r">課</span><div><h3>오늘의 숙제</h3><p>캐릭터 여러 개, 일일·주간 숙제를 한 화면에. 초기화 시각 맞춤.</p></div></a>
       <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_landscape_02.jpg)" href="/rewards/"><span class="ic r">賞</span><div><h3>보상 · 쿠폰 수령 체크</h3><p>사전예약 · 스토어 · 사전 생성 · 방파 보상을 빠짐없이 받았는지.</p></div><span class="tag r" id="tileRw"></span></a>
       <a class="tile pic" style="--i:url(https://cheonsangbim2.sesisoft.com/assets/img/screenshot_highland_01.jpg)" href="/daily/"><span class="ic">問</span><div><h3>오늘의 퀴즈 · 출석</h3><p>매일 0시에 바뀌는 5문제. 연속 기록과 출석 도장, 업적.</p></div></a>

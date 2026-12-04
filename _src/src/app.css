@@ -434,3 +434,13 @@ footer a:hover{text-decoration:underline}
 #talkMini .tk-tag{display:inline;font-size:11px;padding:2px 7px;margin-right:4px}
 #talkMini small{flex:none}
 @media (max-width:560px){.tk-write{flex:1}.tk-cw{grid-template-columns:1fr}}
+
+/* 닉네임 짓기 */
+.nmo{gap:14px;margin-top:14px;flex-wrap:wrap}.nmo label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink2);font-weight:700;flex:1;min-width:130px}
+.nmg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}@media(min-width:760px){.nmg{grid-template-columns:repeat(4,1fr)}}
+.nm{display:flex;border:1px solid var(--line2);border-radius:14px;background:#ffffff06;overflow:hidden}
+.nmn{flex:1;font:inherit;font-family:"Noto Serif KR",serif;font-size:22px;font-weight:800;color:var(--ink);background:none;border:0;min-height:64px;cursor:pointer;letter-spacing:.04em}
+.nmn:active{background:#ffffff10}
+.nms{width:52px;font-size:22px;background:none;border:0;border-left:1px solid var(--line2);color:var(--mute);cursor:pointer}.nms.on{color:var(--gold)}
+.nmf{margin:12px 0 0;padding:0;list-style:none;counter-reset:n}.nmf li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line2);counter-increment:n}
+.nmf li:before{content:counter(n)"순위";font-size:12px;font-weight:800;color:var(--gold);min-width:42px}.nmf li b{flex:1;font-size:20px}.nmf li span{display:flex;gap:6px}

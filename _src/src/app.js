@@ -396,4 +396,40 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
  if(!live.length){B.innerHTML='<p class="small mute">출시 일정이 모두 지났습니다.</p>';return}
  B.innerHTML=live.map(function(e){return '<div class="calr"><div class="calt"><b>'+esc(e.n)+'</b><small>'+esc(fmtKst(e.s))+' · '+dday(e.s)+'</small></div><div class="calb"><button type="button" class="btn sm" data-ics="'+e.id+'">달력 파일</button><a class="btn sm ghost" target="_blank" rel="noopener" href="'+g(e)+'">구글 캘린더</a></div></div>'}).join('')+(live.length>1?'<button type="button" class="btn gold calall" data-ics="all">'+live.length+'개 한 번에 넣기</button>':'');
  B.addEventListener('click',function(e){var b=e.target.closest('[data-ics]');if(!b)return;var k=b.dataset.ics;dl(k==='all'?live:live.filter(function(x){return x.id===k}),k==='all'?'cheonsangbim2-schedule.ics':'cheonsangbim2-'+k+'.ics');burst()})})();
+
+/* ── 무협 닉네임 짓기 ── */
+(function(){var L=$('#nmList');if(!L)return;
+ var SUR=['남궁','모용','제갈','사마','독고','황보','상관','동방','서문','백','이','장','한','진','위','당','초','운','엽','유','하','설','연','조','적'];
+ var GN=['천','운','무','현','휘','율','청','진','소','월','결','영','강','호','류','담','성','광','준','하','승','태','검','풍','혁','우','도','명','석','건'];
+ var GF=['설','연','화','하','린','소','영','월','아','은','란','서','향','교','희','주','비','초','령','유'];
+ var SA1=['혈','마','귀','흑','야','독','패','살','광','염','사','명'];
+ var SA2=['랑','혼','영','귀','살','왕','패','검','수','마','천','룡','호','객'];
+ var HO1=['무영','비월','일검','천풍','청운','적룡','백야','유성','낙화','파천','추풍','한설','섬광','고월','풍운','철혈','무진','천하','은월','태허'];
+ var HO2=['검객','도객','협','신검','선자','광인','공자','검','도','창','권','랑','객','수','왕','선'];
+ var st='jeong',seen={};
+ function r(a){return a[Math.floor(Math.random()*a.length)]}
+ function one(){switch(st){
+  case 'jeong':return r(SUR)+r(GN)+(Math.random()<.55?r(GN):'');
+  case 'sa':return Math.random()<.5?r(SA1)+r(SA2):r(SA1)+r(SA1)+r(SA2);
+  case 'ho':return r(HO1)+r(HO2);
+  case 'yeo':return r(SUR)+r(GF)+(Math.random()<.6?r(GF):'');
+  default:return r(GN.concat(GF))+r(GN.concat(GF,SA2));}}
+ function gen(){var mx=+$('#nmLen').value,has=$('#nmHas').value.replace(/[^가-힣]/g,'').slice(0,2),o=[],t=0;
+  while(o.length<12&&t<4000){t++;var n=one();if(has&&n.indexOf(has)<0){var k=Math.floor(Math.random()*(n.length+1));n=Math.random()<.5?has+n.slice(has.length):n.slice(0,n.length-has.length)+has;}
+   if(n.length<2||n.length>mx||o.indexOf(n)>=0||/(.)\1/.test(n))continue;o.push(n)}
+  L.innerHTML=o.map(function(n){return '<div class="nm"><button type="button" class="nmn" data-c="'+esc(n)+'">'+esc(n)+'</button><button type="button" class="nms'+(F().indexOf(n)>=0?' on':'')+'" data-f="'+esc(n)+'" aria-label="'+esc(n)+' 후보에 담기">'+(F().indexOf(n)>=0?'★':'☆')+'</button></div>'}).join('');
+  var g=ls('nmGen')||0;ls('nmGen',g+1)}
+ function F(){return ls('nmFav')||[]}
+ function fav(){var f=F(),b=$('#nmFav');$('#nmCnt').textContent=f.length;$('#nmEmpty').style.display=f.length?'none':'';
+  b.innerHTML=f.map(function(n,i){return '<li><b class="serif">'+esc(n)+'</b><span><button type="button" class="btn sm ghost" data-c="'+esc(n)+'">복사</button>'+(i?'<button type="button" class="btn sm ghost" data-up="'+i+'" aria-label="위로">▲</button>':'')+'<button type="button" class="btn sm ghost" data-rm="'+i+'" aria-label="빼기">✕</button></span></li>'}).join('')}
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-c],[data-f],[data-up],[data-rm],#nmStyle button');if(!b)return;
+  if(b.dataset.s){st=b.dataset.s;$$('#nmStyle button').forEach(function(x){x.classList.toggle('on',x===b)});gen();return}
+  if(b.dataset.c){copy(b.dataset.c);toast('「'+b.dataset.c+'」 복사했어요');return}
+  var f=F();
+  if(b.dataset.f){var n=b.dataset.f,i=f.indexOf(n);if(i>=0){f.splice(i,1);b.classList.remove('on');b.textContent='☆'}else{if(f.length>=20)return toast('후보는 20개까지예요');f.push(n);b.classList.add('on');b.textContent='★';if(f.length===4){burst();toast('🎉 후보 4개 완성! 사전 생성 준비 끝')}else toast('「'+n+'」 '+f.length+'순위로 담았어요')}ls('nmFav',f);fav();return}
+  if(b.dataset.up){var j=+b.dataset.up,t=f[j-1];f[j-1]=f[j];f[j]=t;ls('nmFav',f);fav();return}
+  if(b.dataset.rm){f.splice(+b.dataset.rm,1);ls('nmFav',f);fav();gen();return}});
+ $('#nmGo').onclick=gen;$('#nmLen').onchange=gen;
+ $('#nmCopyAll').onclick=function(){var f=F();if(!f.length)return toast('담은 후보가 없어요');copy(f.map(function(n,i){return (i+1)+'. '+n}).join('\n'));toast('후보 '+f.length+'개 복사했어요')};
+ gen();fav()})();
 })();
